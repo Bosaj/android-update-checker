@@ -13,19 +13,44 @@ class Snapshot(private val dir: File) {
     private val feedFile get() = File(dir, "updates_feed.json")
     private val checksFile get() = File(dir, "store_checks.json")
 
-    /** package -> (version code, when its store showed that version as the latest). */
-    fun checks(): Map<String, Pair<Long, Long>> = runCatching {
+    /**
+     * package -> what its store last said, for one version code. Files written before 1.3 hold only
+     * {code, at}: the store showed that version as the latest, which reads back as CURRENT.
+     */
+    fun checks(): Map<String, StoreCheck> = runCatching {
         if (!checksFile.exists()) return emptyMap()
         val o = JSONObject(checksFile.readText())
-        o.keys().asSequence().associateWith { k -> o.getJSONObject(k).let { it.getLong("code") to it.getLong("at") } }
+        o.keys().asSequence().associateWith { k ->
+            val v = o.getJSONObject(k)
+            StoreCheck(
+                code = v.getLong("code"),
+                at = v.getLong("at"),
+                status = runCatching { StoreStatus.valueOf(v.optString("status", "CURRENT")) }.getOrDefault(StoreStatus.CURRENT),
+                latest = v.optString("latest").takeIf { it.isNotEmpty() },
+                // Files before 1.3 hold only the helper's answers.
+                fromPage = v.optBoolean("page", !v.has("status")),
+            )
+        }
     }.getOrDefault(emptyMap())
 
-    fun saveChecks(add: Map<String, Long>, at: Long) {
+    /** Records that the store showed these versions as the latest (the helper's checks). */
+    fun saveChecks(add: Map<String, Long>, at: Long) =
+        saveStatuses(add.mapValues { (_, code) -> StoreCheck(code, at, StoreStatus.CURRENT, fromPage = true) })
+
+    /** Merges new store answers into the saved ones; the newest answer per app wins. */
+    fun saveStatuses(add: Map<String, StoreCheck>) {
         if (add.isEmpty()) return
         val merged = checks().toMutableMap()
-        for ((pkg, code) in add) merged[pkg] = code to at
+        merged.putAll(add)
         val o = JSONObject()
-        for ((pkg, v) in merged) o.put(pkg, JSONObject().put("code", v.first).put("at", v.second))
+        for ((pkg, c) in merged) {
+            val v = JSONObject().put("code", c.code).put("at", c.at)
+            // Always written, so a file from 1.3 on is never read as a pre-1.3 one (which held only page answers).
+            v.put("status", c.status.name)
+            c.latest?.let { v.put("latest", it) }
+            if (c.fromPage) v.put("page", true)
+            o.put(pkg, v)
+        }
         write(checksFile, o.toString())
     }
 

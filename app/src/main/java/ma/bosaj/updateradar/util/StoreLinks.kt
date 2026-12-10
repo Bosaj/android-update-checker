@@ -74,7 +74,7 @@ object StoreLinks {
         return launchFirst(context, listOf(launch))
     }
 
-    /** Opens a web page in the browser (the app itself has no internet permission). */
+    /** Opens a web page in the browser. */
     fun openUrl(context: Context, url: String): Boolean =
         launchFirst(context, listOf(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))
 

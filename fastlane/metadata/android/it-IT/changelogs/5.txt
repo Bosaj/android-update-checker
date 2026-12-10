@@ -1,0 +1,6 @@
+1.3.0
+• Tutte le app installate, anche senza icona
+• Controllo online facoltativo: aggiornamenti di Galaxy Store e app non più negli store, con filtri e notifica
+• Aggiorna N app: l’assistente aggiorna solo quelle con un aggiornamento
+• Apri le app una alla volta, così ognuna cerca il proprio aggiornamento
+• Riattiva le app messe in sospensione avanzata da Samsung, così gli store possono aggiornarle

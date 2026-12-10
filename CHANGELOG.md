@@ -4,6 +4,25 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-09
+### Added
+- **Every installed app**: the radar now lists apps without a launcher icon too (fonts, TTS voices, keyboards, Good Lock modules, updated system apps). On a Galaxy S23+ this is about 140 more apps that the stores update.
+- **Online check** (opt-in, off by default): asks Galaxy Store which apps have a newer version, and Galaxy Store and Google Play which apps they no longer have. It runs on Wi-Fi when the app opens (at most every 6 hours), with the reminders, and from "Check now"; a notification says when updates are found.
+- **Update available** and **Not in store** filters, with counts, row labels and the store's version in the detail sheet. An app with a known update counts as stale; an app its store no longer has is shown apart and no longer counts as stale. An app installed by hand or by an unknown installer that Play Store does not have is labelled "Not on Play Store" instead, since it was never in a store.
+- **Update N apps**: the helper opens the store page of each app with a known update and presses Update.
+- **Open apps one by one**: the helper opens each app in the current list for 6 seconds, so the app's own update check runs and shows its prompt, as you would do by hand. Filter the list first to choose which apps. When a helper run ends, the home screen scrolls back to its result card.
+- The helper now recognises Play Store's "Item not found" page and Galaxy Store's "page doesn't exist" dialog, and marks those apps as not in the store.
+- How sure the online check is: Galaxy Store's update service answers for this phone model and Android version. For other Galaxy Store apps only the store's general page data exists, which can name a version this phone is not offered; when the helper then sees the store page show the app as current, that answer stands. Play's "gone" needs two 404s in a row, and system parts that Play updates (Play Store itself, Main components…) are never marked as not in the store.
+- Apps installed by Good Lock, Samsung's update center, Galaxy Themes, Galaxy Wearable and Samsung accessory managers count as Galaxy Store apps.
+- **Asleep apps**: apps Samsung turned off because they are rarely used ("deep sleeping", Android's "disabled until used") are labelled **Asleep**, with a filter and a card. Stores skip these apps and they cannot be opened, so **Wake N apps** has the helper open each one's App info page and press Enable. Every helper run wakes the apps it reaches first, and "Update everything" wakes all asleep apps before Play Store's "Update all". The card says where to turn off "Put unused apps to sleep". The helper finds Settings' Enable label in the phone's own language, presses it only when the page shows that app and Android still reports it asleep, and leaves as soon as it is awake (the same button then reads Uninstall).
+
+### Changed
+- Installed-by-hand apps that Play Store has get a hint to install them from Play Store, so they receive updates.
+
+### Privacy
+- The helper now also receives events from Settings, only to wake asleep apps on their App info pages during a run you start.
+- New permissions: `INTERNET`, used only by the online check, which is off until you turn it on after an explanation of what is sent (see `docs/PRIVACY.md`); and `QUERY_ALL_PACKAGES`, to list apps without a launcher icon. The app list itself never leaves the phone.
+
 ## [1.2.0] - 2026-10-24
 ### Added
 - **One-tap updates** (opt-in): a deterministic accessibility helper that presses the stores' own buttons for you, so 250+ apps take one tap instead of 250 store pages.

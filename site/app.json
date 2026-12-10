@@ -6,8 +6,8 @@
   "accent": "#0e7490",
   "icon": "fastlane/metadata/android/en-US/images/icon.png",
   "tagline": {
-    "en": "See which Android apps have gone stale, update everything the Play Store has in one tap, and walk through the rest store by store. No internet permission.",
-    "fr": "Repérez les applis Android qui ne se mettent plus à jour, lancez toutes les mises à jour du Play Store d'un geste, et passez les autres boutique par boutique. Sans permission Internet."
+    "en": "See which Android apps have gone stale, update everything the Play Store has in one tap, and walk through the rest store by store. Offline unless you turn on the online check.",
+    "fr": "Repérez les applis Android qui ne se mettent plus à jour, lancez toutes les mises à jour du Play Store d'un geste, et passez les autres boutique par boutique. Hors ligne tant que vous n'activez pas la vérification en ligne."
   },
   "chips": [
     {
@@ -15,8 +15,8 @@
       "fr": "Android 8.0+"
     },
     {
-      "en": "No internet permission",
-      "fr": "Sans permission Internet"
+      "en": "Offline by default",
+      "fr": "Hors ligne par défaut"
     },
     {
       "en": "8 languages",
@@ -135,8 +135,8 @@
   ],
   "notes": [
     {
-      "en": "No internet permission, no account, no ads, no analytics: the list of your apps never leaves the phone.",
-      "fr": "Pas de permission Internet, pas de compte, pas de pub, pas de statistiques : la liste de vos applis ne quitte jamais le téléphone."
+      "en": "No account, no ads, no analytics. Offline by default: only the optional online check, once you turn it on, asks Galaxy Store and Google Play about your apps' package names and versions.",
+      "fr": "Pas de compte, pas de pub, pas de statistiques. Hors ligne par défaut : seule la vérification en ligne facultative, une fois activée, interroge Galaxy Store et Google Play sur les noms de paquet et les versions de vos applis."
     },
     {
       "en": "Android does not let an app update other apps by itself. Update Radar finds the stale ones and opens their store pages.",

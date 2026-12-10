@@ -17,11 +17,8 @@ class RadarRepository(context: Context) {
         val s = settings.current()
         val now = System.currentTimeMillis()
         val used = UsageAccess.lastUsed(app, now)
-        val checks = snapshot.checks()
-        val apps = scanner.scan(s.includeSystem).map { a ->
-            val verified = checks[a.packageName]?.takeIf { it.first == a.versionCode }?.second ?: 0L
-            a.copy(lastUsed = used[a.packageName] ?: a.lastUsed, verifiedAt = verified)
-        }
+        val scanned = scanner.scan(s.includeSystem).map { a -> a.copy(lastUsed = used[a.packageName] ?: a.lastUsed) }
+        val apps = Radar.withChecks(scanned, snapshot.checks())
         val firstScan = !snapshot.hasBaseline()
         val changes = if (firstScan) emptyList() else Radar.changes(snapshot.lastScan(), apps, now)
         snapshot.addToFeed(changes)
@@ -35,6 +32,23 @@ class RadarRepository(context: Context) {
     /** Records that the stores showed these apps' installed versions as the latest. */
     fun markCurrent(packages: Set<String>, at: Long = System.currentTimeMillis()) {
         snapshot.saveChecks(packages.mapNotNull { p -> scanner.read(p)?.let { p to it.versionCode } }.toMap(), at)
+    }
+
+    /** Records that the stores no longer have these apps (seen on a store page during a helper run). */
+    fun markMissing(packages: Set<String>, at: Long = System.currentTimeMillis()) {
+        snapshot.saveStatuses(packages.mapNotNull { p -> scanner.read(p)?.let { p to StoreCheck(it.versionCode, at, StoreStatus.MISSING, fromPage = true) } }.toMap())
+    }
+
+    /**
+     * The opt-in online check: asks the stores about [apps] and saves their answers. Returns how many
+     * apps have a newer version in their store. Run [scan] afterwards to see the answers on the apps.
+     */
+    suspend fun checkOnline(apps: List<InstalledApp>, progress: (Int, Int) -> Unit = { _, _ -> }): Int {
+        val now = System.currentTimeMillis()
+        val answers = OnlineCheck.run(app, apps, galaxyStoreInstalled(), snapshot.checks(), now, progress)
+        snapshot.saveStatuses(answers)
+        settings.setLastOnline(now)
+        return Radar.withChecks(apps, snapshot.checks()).count { it.latestVersion != null }
     }
 
     fun clearFeed() = snapshot.clearFeed()

@@ -64,6 +64,7 @@ import ma.bosaj.updateradar.helper.StoreHelperService
 import ma.bosaj.updateradar.ui.RadarViewModel
 import ma.bosaj.updateradar.ui.Screen
 import ma.bosaj.updateradar.ui.components.HelperDisclosure
+import ma.bosaj.updateradar.ui.components.OnlineDisclosure
 import ma.bosaj.updateradar.util.StoreLinks
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,6 +106,12 @@ fun SettingsScreen(vm: RadarViewModel, s: RadarSettings, galaxyInstalled: Boolea
                 Toggle(stringResource(R.string.only_charging), stringResource(R.string.only_charging_desc), s.onlyWhileCharging, vm::setOnlyCharging)
             }
             Group(stringResource(R.string.apps_shown)) {
+                // Turning the online check on shows what is sent first; turning it off needs no question.
+                var askOnline by remember { mutableStateOf(false) }
+                if (askOnline) OnlineDisclosure(onConfirm = { vm.setOnlineCheck(true) }, onDismiss = { askOnline = false })
+                Toggle(stringResource(R.string.online_setting), stringResource(R.string.online_setting_desc), s.onlineCheck) { on ->
+                    if (on) askOnline = true else vm.setOnlineCheck(false)
+                }
                 Toggle(stringResource(R.string.include_system), stringResource(R.string.include_system_desc), s.includeSystem, vm::setIncludeSystem)
                 if (s.ignored.isNotEmpty()) Text(pluralStringResource(R.plurals.ignored_count, s.ignored.size, s.ignored.size), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

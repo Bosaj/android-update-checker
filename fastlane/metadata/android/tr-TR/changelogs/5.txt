@@ -1,0 +1,6 @@
+1.3.0
+• Simgesi olmayanlar dahil yüklü tüm uygulamalar
+• İsteğe bağlı çevrim içi denetim: Galaxy Store güncellemeleri ve mağazada olmayan uygulamalar, filtre ve bildirimle
+• N uygulamayı güncelle: yardımcı yalnızca güncellemesi olanları günceller
+• Uygulamaları tek tek aç, her biri kendi güncellemesini arasın
+• Samsung’un derin uyku moduna aldığı uygulamaları uyandırır, böylece mağazalar onları güncelleyebilir

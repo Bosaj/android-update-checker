@@ -19,6 +19,9 @@ enum class PageState {
 
     /** An app page showing Open / Installed: the installed version is the latest. */
     CURRENT,
+
+    /** The store has no page for this app any more ("Item not found", Galaxy Store error 9900). */
+    MISSING,
 }
 
 /**
@@ -48,9 +51,23 @@ object StorePage {
         "Installed", "Installé", "Installée", "مثبت", "Instalado", "Instalada", "Installiert", "Installata", "Yüklü",
     )
 
+    /**
+     * Play Store's page for an app it no longer has. Checked before the buttons, because that page also
+     * shows a "Play while you wait" game with a Play button, which would read as "installed and current".
+     */
+    private val NOT_FOUND = labels(
+        "Item not found.", "Item not found", "Élément introuvable.", "Élément introuvable", "لم يتم العثور على العنصر.",
+        "لم يتم العثور على العنصر", "No se ha encontrado el elemento.", "No se encontró el elemento.", "Element nicht gefunden.",
+        "Elemento non trovato.", "Item não encontrado.", "Öğe bulunamadı.",
+    )
+
+    /** Galaxy Store's "The linked page doesn't exist" dialog ends with "(package:…:9900:…)" in every language. */
+    private val GALAXY_NOT_REGISTERED = Regex(""":9900:""")
+
     fun classify(nodes: List<PageNode>, wantUpdateAll: Boolean): PageState {
         val texts = nodes.mapNotNull { it.text?.let(::normalize) }.toSet()
         if (wantUpdateAll) return if (texts.any { it in UPDATE_ALL }) PageState.UPDATE_ALL else PageState.LOADING
+        if (texts.any { it in NOT_FOUND || GALAXY_NOT_REGISTERED.containsMatchIn(it) }) return PageState.MISSING
         nodes.firstOrNull { it.viewId == GALAXY_MAIN_BUTTON }?.text?.let(::normalize)?.let { main ->
             return if (main in UPDATE) PageState.UPDATE else PageState.CURRENT
         }

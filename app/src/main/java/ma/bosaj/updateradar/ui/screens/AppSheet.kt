@@ -36,13 +36,13 @@ import ma.bosaj.updateradar.R
 import ma.bosaj.updateradar.data.InstalledApp
 import ma.bosaj.updateradar.data.Radar
 import ma.bosaj.updateradar.data.RadarSettings
-import ma.bosaj.updateradar.data.Store
 import ma.bosaj.updateradar.ui.RadarViewModel
 import ma.bosaj.updateradar.ui.components.AppIcon
 import ma.bosaj.updateradar.ui.components.FreshDot
 import ma.bosaj.updateradar.ui.components.updatedLabel
 import ma.bosaj.updateradar.ui.components.freshColor
 import ma.bosaj.updateradar.ui.components.storeName
+import ma.bosaj.updateradar.ui.theme.LocalRadar
 import ma.bosaj.updateradar.util.StoreLinks
 import java.text.DateFormat
 import java.util.Date
@@ -76,6 +76,7 @@ fun AppSheet(app: InstalledApp, s: RadarSettings, galaxyInstalled: Boolean, usag
             }
             Spacer(Modifier.height(12.dp))
             Fact(stringResource(R.string.version), "${app.versionName} (${app.versionCode})")
+            app.latestVersion?.let { Fact(stringResource(R.string.store_version), it) }
             Fact(stringResource(R.string.installed_from), storeName(app.store) + (app.installerPackage?.let { "  ·  $it" } ?: ""))
             val dateOf = { t: Long -> if (Radar.isFactoryDate(t)) factory else date.format(Date(t)) }
             Fact(stringResource(R.string.last_updated), dateOf(app.lastUpdate))
@@ -83,7 +84,20 @@ fun AppSheet(app: InstalledApp, s: RadarSettings, galaxyInstalled: Boolean, usag
             if (usageAccess) {
                 Fact(stringResource(R.string.last_used), if (app.lastUsed > 0) date.format(Date(app.lastUsed)) else stringResource(R.string.no_use))
             }
-            if (app.store == Store.SIDELOADED || app.store == Store.OTHER_STORE) {
+            if (app.asleep) {
+                Text(stringResource(R.string.asleep_hint), style = MaterialTheme.typography.bodyMedium, color = LocalRadar.current.aging, modifier = Modifier.padding(top = 8.dp))
+            }
+            if (app.notInStore) {
+                Text(
+                    stringResource(if (app.outsideStores) R.string.not_on_play_hint else R.string.not_in_store_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            if (app.onPlay) {
+                Text(stringResource(R.string.on_play_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 8.dp))
+            } else if (app.outsideStores && !app.notInStore) {
                 Text(stringResource(R.string.sideload_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             }
             Spacer(Modifier.height(20.dp))
@@ -99,7 +113,7 @@ fun AppSheet(app: InstalledApp, s: RadarSettings, galaxyInstalled: Boolean, usag
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.app_info))
                 }
-                OutlinedButton(onClick = { StoreLinks.openApp(context, app.packageName) }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = { StoreLinks.openApp(context, app.packageName) }, enabled = app.launchable, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Rounded.Apps, null)
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.open_app))

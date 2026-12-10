@@ -159,7 +159,7 @@
     <string name="stores">المتاجر</string>
     <string name="stores_desc">افتح متجرًا لاستعمال صفحة التحديثات الخاصة به.</string>
     <string name="privacy">الخصوصية</string>
-    <string name="privacy_desc">ليس لرادار التحديثات إذن الوصول إلى الإنترنت، وقائمة تطبيقاتك لا تغادر الهاتف أبدًا.</string>
+    <string name="privacy_desc">تبقى قائمة تطبيقاتك على الهاتف. فقط إذا فعّلت الفحص عبر الإنترنت، تُرسَل أسماء الحزم وأرقام الإصدارات إلى متجر Galaxy وGoogle Play للسؤال عن الإصدارات الأحدث.</string>
     <string name="version_line">الإصدار %1$s · مفتوح المصدر على GitHub (Bosaj/android-update-checker)</string>
     <string name="language">اللغة</string>
     <string name="language_system">لغة الهاتف</string>
@@ -179,7 +179,7 @@
     <string name="onboard_3_t">ضغطة واحدة إلى المتجر الصحيح</string>
     <string name="onboard_3_d">لا يسمح أندرويد لتطبيق بتحديث تطبيقات أخرى، لذلك يفتح الرادار صفحة المتجر بالضبط، وأنت تضغط «تحديث».</string>
     <string name="onboard_4_t">خصوصية من الأساس</string>
-    <string name="onboard_4_d">لا إذن إنترنت، ولا حساب، ولا تتبّع.</string>
+    <string name="onboard_4_d">بلا حساب ولا تتبّع. لا يُرسَل شيء إلا إذا فعّلت الفحص عبر الإنترنت.</string>
     <string name="onboard_start">ابدأ الفحص</string>
     <plurals name="check_all">
         <item quantity="zero">افحص التطبيقات في متاجرها</item>
@@ -217,16 +217,16 @@
     <string name="not_now">ليس الآن</string>
     <string name="sort_used">المستخدمة مؤخرًا أولًا</string>
     <string name="helper_service_label">رادار التحديثات — تحديث بضغطة واحدة</string>
-    <string name="helper_service_desc">يضغط عنك زرَّي «تحديث» و«تحديث الكل» في متجر Play ومتجر Galaxy، عندما تبدأ «حدّث كل شيء» أو «افحص الكل» في رادار التحديثات. لا يعمل إلا داخل هذين المتجرين وأثناء جولة تبدؤها أنت. لا يقرأ إلا أزرار المتجر ولا يرسل شيئًا: ليس لرادار التحديثات إذن إنترنت.</string>
+    <string name="helper_service_desc">يضغط عنك زرَّي «تحديث» و«تحديث الكل» في متجر Play ومتجر Galaxy، عندما تبدأ «حدّث كل شيء» أو «افحص الكل» في رادار التحديثات. لا يعمل إلا داخل هذين المتجرين وأثناء جولة تبدؤها أنت. لا يقرأ إلا أزرار المتجر ولا يرسل شيئًا مما يقرؤه. ويفتح أيضًا تطبيقاتك واحدًا تلو الآخر عندما تبدأ «افتح التطبيقات واحدًا تلو الآخر»، دون أن يقرأ شاشاتها. إذا وضع النظام تطبيقًا في السكون، يفتح أولًا صفحة معلومات ذلك التطبيق في الضبط ويضغط على التفعيل.</string>
     <string name="helper_overlay">رادار التحديثات · %1$d / %2$d</string>
     <string name="update_everything">حدّث كل شيء</string>
-    <string name="update_everything_hint">يضغط «تحديث الكل» في متجر Play، ثم «تحديث» على كل تطبيق في متجر Galaxy يحتاجه. تابع الشريط في الأسفل واضغط «إيقاف» متى شئت.</string>
+    <string name="update_everything_hint">يضغط «تحديث الكل» في متجر Play، ثم «تحديث» على كل تطبيق في متجر Galaxy يحتاجه. تابع الشريط في الأسفل واضغط «إيقاف» متى شئت. تُوقَظ التطبيقات النائمة أولًا.</string>
     <string name="helper_turn_on">تفعيل التحديث بضغطة واحدة</string>
     <string name="helper_title">التحديث بضغطة واحدة</string>
     <string name="helper_desc_off">دع رادار التحديثات يضغط أزرار «تحديث» في المتاجر عنك، فتُحدَّث ٢٥٠ تطبيقًا بضغطة واحدة بدل ٢٥٠ ضغطة.</string>
     <string name="helper_on">التحديث بضغطة واحدة مفعّل. يمكنك إيقافه من إعدادات إمكانية الوصول في أندرويد في أي وقت.</string>
     <string name="helper_disclosure_title">تفعيل التحديث بضغطة واحدة؟</string>
-    <string name="helper_disclosure">سيستخدم رادار التحديثات خدمة إمكانية الوصول في أندرويد ليضغط عنك زرَّي «تحديث» و«تحديث الكل» في متجر Play ومتجر Galaxy.\n\n• لا يعمل إلا داخل هذين المتجرين، وأثناء جولة تبدؤها أنت فقط.\n• لا يقرأ إلا أزرار المتجر، ولا شيء آخر على شاشتك.\n• لا يُرسَل أي شيء: ليس للتطبيق إذن إنترنت.\n\nفي الشاشة التالية اختر «رادار التحديثات» وفعّله. إذا قال أندرويد إن الإعداد مقيّد، افتح معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا.
+    <string name="helper_disclosure">سيستخدم رادار التحديثات خدمة إمكانية الوصول في أندرويد ليضغط عنك زرَّي «تحديث» و«تحديث الكل» في متجر Play ومتجر Galaxy.\n\n• لا يعمل إلا داخل هذين المتجرين، وأثناء جولة تبدؤها أنت فقط.\n• لا يقرأ إلا أزرار المتجر، ولا شيء آخر على شاشتك.\n• لا يُحفَظ ولا يُرسَل شيء مما يقرؤه.\n• عند طلبك، يفتح أيضًا تطبيقاتك واحدًا تلو الآخر، دون أن يقرأ شاشاتها.\n• إذا وضع النظام تطبيقًا في السكون، يفتح صفحة معلومات ذلك التطبيق ويضغط على التفعيل لإيقاظه.\n\nفي الشاشة التالية اختر «رادار التحديثات» وفعّله. إذا قال أندرويد إن الإعداد مقيّد، افتح معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا.
 
 سامسونج: التطبيقات المثبتة › رادار التحديثات.</string>
     <string name="helper_open_settings">فتح إعدادات إمكانية الوصول</string>
@@ -235,4 +235,85 @@
     <string name="helper_done">تحديثات بدأت: %1$d · على آخر إصدار: %2$d · لم تُفحص: %3$d</string>
     <string name="helper_done_play">متجر Play: ضُغط «تحديث الكل».</string>
     <string name="verified_label">على آخر إصدار · فُحص %1$s</string>
+
+    <!-- 1.3: online check, not in store, open apps one by one -->
+    <string name="online_title">اعثر على التحديثات تلقائيًا</string>
+    <string name="online_desc">فعّل الفحص عبر الإنترنت: يسأل رادار التحديثات متجر Galaxy وGoogle Play عن التطبيقات التي لها إصدار أحدث أو التي أُزيلت، فلا تحتاج إلى فتح كل تطبيق لتعرف.</string>
+    <string name="online_turn_on">تفعيل</string>
+    <string name="online_disclosure_title">هل تريد فحص التحديثات عبر الإنترنت؟</string>
+    <string name="online_disclosure">سيرسل رادار التحديثات أسماء حزم تطبيقاتك وأرقام إصداراتها إلى متجر Galaxy وGoogle Play. ولمتجر Galaxy يرسل أيضًا طراز الهاتف وإصدار أندرويد ورمز شبكة الهاتف، كما يفعل متجر Galaxy نفسه.\n\nيفحص عند فتح رادار التحديثات ومع التذكيرات، عبر Wi-Fi. لا يُرسَل أي شيء آخر. يمكنك إيقافه من الإعدادات في أي وقت.</string>
+    <string name="online_checking">جارٍ الفحص عبر الإنترنت… %1$d من %2$d</string>
+    <string name="online_last">آخر فحص عبر الإنترنت %1$s</string>
+    <string name="online_check_now">افحص الآن</string>
+    <string name="online_setting">فحص التحديثات عبر الإنترنت</string>
+    <string name="online_setting_desc">يسأل متجر Galaxy وGoogle Play عن التطبيقات التي لها إصدار أحدث أو التي أُزيلت.</string>
+    <string name="filter_updates">تحديث متاح</string>
+    <string name="filter_not_in_store">ليس في المتجر</string>
+    <string name="not_in_store_label">لم يعد في متجره</string>
+    <string name="store_version">الإصدار في المتجر</string>
+    <string name="not_in_store_hint">لم يعد متجره يوفّر هذا التطبيق (أُزيل، أو غير متاح في بلدك)، فلن يصله أي تحديث من هناك. احتفظ به، أو ابحث عنه في مكان آخر، أو أزِل تثبيته.</string>
+    <string name="not_on_play_label">غير موجود في متجر Play</string>
+    <string name="not_on_play_hint">متجر Play لا يوفّر هذا التطبيق، فلن يحدّثه أي متجر. احصل على الإصدارات الجديدة من المكان الذي نزّلته منه، أو أزِل تثبيته إن لم تعد تثق بذلك المصدر.</string>
+    <string name="on_play_hint">هذا التطبيق موجود في متجر Play. ثبّته من متجر Play لتصلك تحديثاته.</string>
+    <string name="open_one_by_one_hint">يُفتح كل تطبيق 6 ثوانٍ ليبحث عن تحديثه بنفسه ويعرض رسالته. تُتخطّى التطبيقات التي ليس لها أيقونة.</string>
+    <string name="helper_overlay_open">فتح التطبيقات · %1$d / %2$d</string>
+    <string name="helper_done_open">تطبيقات فُتحت: %1$d · تعذّر فتحها: %2$d</string>
+    <string name="helper_done_missing">لم تعد في متجرها: %1$d</string>
+    <string name="notif_updates_text">المس لتحديثها.</string>
+    <string name="filter_asleep">نائمة</string>
+    <string name="asleep_label">نائم · أوقفه النظام</string>
+    <string name="asleep_hint">وضع النظام هذا التطبيق في السكون لأنك نادرًا ما تفتحه (السكون العميق في Samsung). التطبيق النائم لا يتلقى تحديثات من المتجر. افتح معلومات التطبيق واضغط على التفعيل لإيقاظه، أو استخدم «إيقاظ» في الشاشة الرئيسية.</string>
+    <string name="asleep_desc">أوقف النظام هذه التطبيقات لأنك نادرًا ما تفتحها (السكون العميق في Samsung). التطبيقات النائمة لا تتلقى تحديثات من المتجر، ولا تستطيع التطبيقات الأخرى فتحها. يوقظ المساعد كل تطبيق على حدة: يفتح صفحة معلومات التطبيق ويضغط على التفعيل. كل تشغيل للمساعد يوقظ أيضًا التطبيقات التي يصل إليها.</string>
+    <string name="asleep_keep">لإبقائها مستيقظة، افتح الضبط &gt; البطارية والعناية بالجهاز &gt; البطارية &gt; حدود استخدام الخلفية، وأوقف «وضع التطبيقات غير المستخدمة في وضع السكون».</string>
+    <string name="helper_overlay_wake">إيقاظ التطبيقات · %1$d / %2$d</string>
+    <string name="helper_done_wake">تم إيقاظها: %1$d · تعذّر إيقاظها: %2$d</string>
+    <string name="helper_done_woken">أُوقظت في الطريق: %1$d</string>
+    <plurals name="updates_found">
+        <item quantity="zero">لا توجد تطبيقات لها إصدار أحدث</item>
+        <item quantity="one">تطبيق واحد له إصدار أحدث</item>
+        <item quantity="two">تطبيقان لهما إصدار أحدث</item>
+        <item quantity="few">%1$d تطبيقات لها إصدار أحدث</item>
+        <item quantity="many">%1$d تطبيقًا له إصدار أحدث</item>
+        <item quantity="other">%1$d تطبيق له إصدار أحدث</item>
+    </plurals>
+    <plurals name="update_found_button">
+        <item quantity="zero">حدّث التطبيقات</item>
+        <item quantity="one">حدّث تطبيقًا واحدًا</item>
+        <item quantity="two">حدّث التطبيقين</item>
+        <item quantity="few">حدّث %1$d تطبيقات</item>
+        <item quantity="many">حدّث %1$d تطبيقًا</item>
+        <item quantity="other">حدّث %1$d تطبيق</item>
+    </plurals>
+    <plurals name="open_one_by_one">
+        <item quantity="zero">افتح التطبيقات واحدًا تلو الآخر</item>
+        <item quantity="one">افتح التطبيق</item>
+        <item quantity="two">افتح التطبيقين واحدًا تلو الآخر</item>
+        <item quantity="few">افتح %1$d تطبيقات أدناه واحدًا تلو الآخر</item>
+        <item quantity="many">افتح %1$d تطبيقًا أدناه واحدًا تلو الآخر</item>
+        <item quantity="other">افتح %1$d تطبيق أدناه واحدًا تلو الآخر</item>
+    </plurals>
+    <plurals name="notif_updates_title">
+        <item quantity="zero">لا تحديثات في المتاجر</item>
+        <item quantity="one">تطبيق واحد له تحديث في متجره</item>
+        <item quantity="two">تطبيقان لهما تحديث في متجرهما</item>
+        <item quantity="few">%1$d تطبيقات لها تحديث في متاجرها</item>
+        <item quantity="many">%1$d تطبيقًا له تحديث في متاجره</item>
+        <item quantity="other">%1$d تطبيق له تحديث في متاجره</item>
+    </plurals>
+    <plurals name="asleep_title">
+        <item quantity="zero">لا توجد تطبيقات نائمة</item>
+        <item quantity="one">تطبيق واحد نائم</item>
+        <item quantity="two">تطبيقان نائمان</item>
+        <item quantity="few">%1$d تطبيقات نائمة</item>
+        <item quantity="many">%1$d تطبيقًا نائمًا</item>
+        <item quantity="other">%1$d تطبيق نائم</item>
+    </plurals>
+    <plurals name="wake_button">
+        <item quantity="zero">إيقاظ التطبيقات</item>
+        <item quantity="one">إيقاظ التطبيق</item>
+        <item quantity="two">إيقاظ التطبيقين</item>
+        <item quantity="few">إيقاظ %1$d تطبيقات</item>
+        <item quantity="many">إيقاظ %1$d تطبيقًا</item>
+        <item quantity="other">إيقاظ %1$d تطبيق</item>
+    </plurals>
 </resources>

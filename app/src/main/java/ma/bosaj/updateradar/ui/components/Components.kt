@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -203,6 +204,24 @@ fun HelperDisclosure(onDismiss: () -> Unit) {
                 onDismiss()
                 StoreLinks.launchFirst(context, StoreHelperService.settingsIntents(context))
             }) { Text(stringResource(R.string.helper_open_settings)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) } },
+    )
+}
+
+/** Says what the online check sends, and to whom, before it is turned on (CONTRIBUTING: online is opt-in). */
+@Composable
+fun OnlineDisclosure(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Rounded.CloudSync, null) },
+        title = { Text(stringResource(R.string.online_disclosure_title)) },
+        text = { Text(stringResource(R.string.online_disclosure), modifier = Modifier.verticalScroll(rememberScrollState())) },
+        confirmButton = {
+            TextButton(onClick = {
+                onDismiss()
+                onConfirm()
+            }) { Text(stringResource(R.string.online_turn_on)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) } },
     )
