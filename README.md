@@ -1,5 +1,7 @@
 # Update Radar · رادار التحديثات
 
+**Download page:** <https://bosaj.github.io/android-update-checker/> (direct download of the latest release, with install steps)
+
 > See which Android apps have gone stale, update everything Play Store has in one tap, and walk through the rest store page by store page — Play Store and Galaxy Store. Offline unless you turn on the online check.
 
 [![CI](https://github.com/Bosaj/android-update-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/Bosaj/android-update-checker/actions/workflows/ci.yml)

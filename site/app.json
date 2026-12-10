@@ -1,0 +1,159 @@
+{
+  "name": "Update Radar",
+  "name_native": "رادار التحديثات",
+  "platform": "android",
+  "asset": "\\.apk$",
+  "accent": "#0e7490",
+  "icon": "fastlane/metadata/android/en-US/images/icon.png",
+  "tagline": {
+    "en": "See which Android apps have gone stale, update everything the Play Store has in one tap, and walk through the rest store by store. Offline unless you turn on the online check.",
+    "fr": "Repérez les applis Android qui ne se mettent plus à jour, lancez toutes les mises à jour du Play Store d'un geste, et passez les autres boutique par boutique. Hors ligne tant que vous n'activez pas la vérification en ligne."
+  },
+  "chips": [
+    {
+      "en": "Android 8.0+",
+      "fr": "Android 8.0+"
+    },
+    {
+      "en": "Offline by default",
+      "fr": "Hors ligne par défaut"
+    },
+    {
+      "en": "8 languages",
+      "fr": "8 langues"
+    },
+    {
+      "en": "Free, open source",
+      "fr": "Gratuit, open source"
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "en": "Radar of your apps",
+        "fr": "Radar de vos applis"
+      },
+      "text": {
+        "en": "Every app, the store that installed it (Play Store, Galaxy Store, AppGallery, F-Droid…) and the days since its last update.",
+        "fr": "Chaque appli, la boutique qui l'a installée (Play Store, Galaxy Store, AppGallery, F-Droid…) et le nombre de jours depuis sa dernière mise à jour."
+      }
+    },
+    {
+      "title": {
+        "en": "Update all in one tap",
+        "fr": "Tout mettre à jour d'un geste"
+      },
+      "text": {
+        "en": "Opens the Play Store updates page, where Play's own Update all button updates every app that has a newer version.",
+        "fr": "Ouvre la page des mises à jour du Play Store, où le bouton Tout mettre à jour de Play met à jour chaque appli qui a une nouvelle version."
+      }
+    },
+    {
+      "title": {
+        "en": "One-tap updates (optional)",
+        "fr": "Mises à jour en un geste (option)"
+      },
+      "text": {
+        "en": "Turn on the helper once and Update everything presses the update buttons in Play Store and Galaxy Store for you.",
+        "fr": "Activez l'assistant une fois et Tout mettre à jour appuie pour vous sur les boutons de Play Store et Galaxy Store."
+      }
+    },
+    {
+      "title": {
+        "en": "Fresh, aging, stale",
+        "fr": "Récente, vieillissante, figée"
+      },
+      "text": {
+        "en": "Your own thresholds (14 and 45 days by default), filters by store, search and sorting by stalest or newest.",
+        "fr": "Vos propres seuils (14 et 45 jours par défaut), filtres par boutique, recherche et tri par ancienneté."
+      }
+    },
+    {
+      "title": {
+        "en": "Reminders on Wi-Fi",
+        "fr": "Rappels en Wi-Fi"
+      },
+      "text": {
+        "en": "A check every 1, 3 or 7 days, only on Wi-Fi and optionally only while charging.",
+        "fr": "Une vérification tous les 1, 3 ou 7 jours, seulement en Wi-Fi et, en option, seulement pendant la charge."
+      }
+    },
+    {
+      "title": {
+        "en": "8 languages",
+        "fr": "8 langues"
+      },
+      "text": {
+        "en": "English, French, Arabic (right to left), Spanish, German, Italian, Portuguese and Turkish, with light and dark themes.",
+        "fr": "Anglais, français, arabe (de droite à gauche), espagnol, allemand, italien, portugais et turc, en thème clair ou sombre."
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/home.png",
+      "alt": {
+        "en": "Home screen",
+        "fr": "Home screen"
+      }
+    },
+    {
+      "src": "docs/update-all.png",
+      "alt": {
+        "en": "Update all",
+        "fr": "Update all"
+      }
+    },
+    {
+      "src": "docs/check-all.png",
+      "alt": {
+        "en": "Check them all",
+        "fr": "Check them all"
+      }
+    },
+    {
+      "src": "docs/detail.png",
+      "alt": {
+        "en": "App detail",
+        "fr": "App detail"
+      }
+    },
+    {
+      "src": "docs/arabic.png",
+      "alt": {
+        "en": "Arabic, right to left",
+        "fr": "Arabic, right to left"
+      }
+    },
+    {
+      "src": "docs/dark.png",
+      "alt": {
+        "en": "Dark theme",
+        "fr": "Dark theme"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "en": "No account, no ads, no analytics. Offline by default: only the optional online check, once you turn it on, asks Galaxy Store and Google Play about your apps' package names and versions.",
+      "fr": "Pas de compte, pas de pub, pas de statistiques. Hors ligne par défaut : seule la vérification en ligne facultative, une fois activée, interroge Galaxy Store et Google Play sur les noms de paquet et les versions de vos applis."
+    },
+    {
+      "en": "Android does not let an app update other apps by itself. Update Radar finds the stale ones and opens their store pages.",
+      "fr": "Android ne permet pas à une appli de mettre à jour les autres toute seule. Update Radar trouve celles qui traînent et ouvre leur page dans la boutique."
+    },
+    {
+      "en": "Signed APK (v2 and v3). New versions install over the old one.",
+      "fr": "APK signé (v2 et v3). Les nouvelles versions s'installent par-dessus l'ancienne."
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/Bosaj/android-update-checker/blob/main/docs/PRIVACY.md",
+      "label": {
+        "en": "Privacy policy",
+        "fr": "Confidentialité"
+      }
+    }
+  ]
+}
