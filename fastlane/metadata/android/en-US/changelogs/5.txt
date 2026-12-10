@@ -1,0 +1,6 @@
+1.3.0
+• Every installed app, also those without an icon
+• Optional online check: Galaxy Store updates and apps no longer in a store, with filters and a notification
+• Update N apps: the helper updates just the apps that have an update
+• Open apps one by one, so each app's own update check runs
+• Wake apps Samsung put into deep sleep, so the stores can update them

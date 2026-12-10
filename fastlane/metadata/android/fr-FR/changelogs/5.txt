@@ -1,0 +1,6 @@
+1.3.0
+• Toutes les applis installées, même sans icône
+• Vérification en ligne facultative : mises à jour du Galaxy Store et applis retirées des stores, avec filtres et notification
+• Mettre à jour N applis : l’aide met à jour seulement celles qui ont une mise à jour
+• Ouvrir les applis une par une pour lancer leur propre vérification
+• Réveil des applis mises en veille profonde par Samsung, pour que les stores puissent les mettre à jour

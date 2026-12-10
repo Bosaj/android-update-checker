@@ -1,10 +1,10 @@
 Certaines applis cessent discrètement de se mettre à jour : mise à jour automatique désactivée, applis réparties entre Play Store et Galaxy Store, ou notification qui n’arrive jamais. Update Radar vous les montre et vous emmène directement là où vous les mettez à jour.
 
 ★ Un radar de vos applis
-Chaque appli qui a une icône, le store qui l’a installée (Play Store, Galaxy Store, AppGallery, Amazon, F-Droid, autres stores ou installation manuelle) et le nombre de jours depuis sa dernière mise à jour.
+Chaque appli installée, même sans icône, le store qui l’a installée (Play Store, Galaxy Store, AppGallery, Amazon, F-Droid, autres stores ou installation manuelle) et le nombre de jours depuis sa dernière mise à jour.
 
 ★ Mises à jour en un geste (facultatif)
-Activez l’aide une fois : « Tout mettre à jour » touche pour vous « Tout mettre à jour » du Play Store puis Mettre à jour sur chaque appli Galaxy Store, avec une pastille de progression et un bouton Arrêter. Elle n’agit que dans ces deux stores et pendant un passage que vous lancez.
+Activez l’aide une fois : « Tout mettre à jour » touche pour vous « Tout mettre à jour » du Play Store puis Mettre à jour sur chaque appli Galaxy Store, avec une pastille de progression et un bouton Arrêter. Elle n’agit que dans ces deux stores (et sur la page Infos d’une appli mise en veille profonde par Samsung, pour la réveiller, car les stores l’ignorent), et pendant un passage que vous lancez.
 
 ★ Tout mettre à jour d’un geste
 Un bouton ouvre la page des mises à jour du Play Store, où son propre bouton « Tout mettre à jour » met tout à jour d’un coup. Le Play Store recherche aussi les nouvelles versions à l’ouverture.
@@ -19,7 +19,7 @@ Une vérification en arrière-plan tous les 1, 3 ou 7 jours, uniquement en Wi-Fi
 Passez les applis obsolètes une par une : page du store, Mettre à jour, retour, suivante.
 
 ★ Privée par conception
-Aucune autorisation Internet, aucun compte, aucune publicité, aucune statistique. La liste de vos applis ne quitte jamais votre téléphone.
+Aucun compte, aucune publicité, aucune statistique. La liste de vos applis ne quitte jamais votre téléphone. La vérification en ligne facultative demande au Galaxy Store et à Google Play les mises à jour et les applis retirées, seulement si vous l’activez.
 
 ★ 8 langues, dont l’arabe de droite à gauche, à choisir dans l’appli.
 

@@ -119,7 +119,7 @@
     <string name="stores">Mağazalar</string>
     <string name="stores_desc">Kendi güncellemeler sayfasını kullanmak için bir mağaza açın.</string>
     <string name="privacy">Gizlilik</string>
-    <string name="privacy_desc">Update Radar’ın internet izni yok. Uygulama listeniz telefondan asla çıkmaz.</string>
+    <string name="privacy_desc">Uygulama listeniz telefonda kalır. Yalnızca çevrim içi denetimi açarsanız, daha yeni sürümleri sormak için paket adları ve sürüm numaraları Galaxy Store ve Google Play’e gönderilir.</string>
     <string name="version_line">Sürüm %1$s · GitHub’da açık kaynak (Bosaj/android-update-checker)</string>
     <string name="language">Dil</string>
     <string name="language_system">Telefonun dili</string>
@@ -139,7 +139,7 @@
     <string name="onboard_3_t">Tek dokunuşla doğru mağaza</string>
     <string name="onboard_3_d">Android, uygulamaların diğer uygulamaları güncellemesine izin vermez; bu yüzden Update Radar tam mağaza sayfasını açar. Siz Güncelle’ye dokunursunuz.</string>
     <string name="onboard_4_t">Tasarımı gereği gizli</string>
-    <string name="onboard_4_d">İnternet izni yok, hesap yok, takip yok.</string>
+    <string name="onboard_4_d">Hesap yok, izleme yok. Çevrim içi denetimi açmadıkça hiçbir şey gönderilmez.</string>
     <string name="onboard_start">Taramayı başlat</string>
     <plurals name="check_all">
         <item quantity="one">%1$d uygulamayı mağazasında denetle</item>
@@ -169,16 +169,16 @@
     <string name="not_now">Şimdi değil</string>
     <string name="sort_used">Son kullanılanlar önce</string>
     <string name="helper_service_label">Update Radar — tek dokunuşla güncelleme</string>
-    <string name="helper_service_desc">Update Radar’da “Her şeyi güncelle” ya da “Hepsini denetle”yi başlattığınızda Play Store ve Galaxy Store’daki Güncelle ve “Tümünü güncelle” düğmelerine sizin yerinize dokunur. Yalnızca bu iki mağazada ve yalnızca sizin başlattığınız bir tur sırasında çalışır. Yalnızca mağaza düğmelerini okur ve hiçbir şey göndermez: Update Radar’ın internet izni yok.</string>
+    <string name="helper_service_desc">Update Radar’da “Her şeyi güncelle” ya da “Hepsini denetle”yi başlattığınızda Play Store ve Galaxy Store’daki Güncelle ve “Tümünü güncelle” düğmelerine sizin yerinize dokunur. Yalnızca bu iki mağazada ve yalnızca sizin başlattığınız bir tur sırasında çalışır. Yalnızca mağaza düğmelerini okur ve okuduğu hiçbir şeyi göndermez. “Uygulamaları tek tek aç”ı başlattığınızda uygulamalarınızı ekranlarını okumadan tek tek de açar. Sistem bir uygulamayı uyku moduna aldıysa önce Ayarlar’da o uygulamanın Uygulama bilgileri sayfasını açar ve Etkinleştir’e basar.</string>
     <string name="helper_overlay">Update Radar · %1$d / %2$d</string>
     <string name="update_everything">Her şeyi güncelle</string>
-    <string name="update_everything_hint">Play Store’da “Tümünü güncelle”ye, ardından gereken her Galaxy Store uygulamasında Güncelle’ye dokunur. Alttaki şeridi izleyin ve istediğiniz an Durdur’a dokunun.</string>
+    <string name="update_everything_hint">Play Store’da “Tümünü güncelle”ye, ardından gereken her Galaxy Store uygulamasında Güncelle’ye dokunur. Alttaki şeridi izleyin ve istediğiniz an Durdur’a dokunun. Uykudaki uygulamalar önce uyandırılır.</string>
     <string name="helper_turn_on">Tek dokunuşla güncellemeyi aç</string>
     <string name="helper_title">Tek dokunuşla güncelleme</string>
     <string name="helper_desc_off">Update Radar mağazaların Güncelle düğmelerine sizin yerinize dokunsun: 250 uygulama 250 değil tek dokunuşla.</string>
     <string name="helper_on">Tek dokunuşla güncelleme açık. Android’in erişilebilirlik ayarlarından istediğiniz zaman kapatabilirsiniz.</string>
     <string name="helper_disclosure_title">Tek dokunuşla güncelleme açılsın mı?</string>
-    <string name="helper_disclosure">Update Radar, Play Store ve Galaxy Store’daki Güncelle ve “Tümünü güncelle” düğmelerine sizin yerinize dokunmak için Android’in erişilebilirlik hizmetini kullanır.\n\n• Yalnızca bu iki mağazada ve yalnızca sizin başlattığınız bir tur sırasında çalışır.\n• Yalnızca mağaza düğmelerini okur, ekranınızdaki başka hiçbir şeyi okumaz.\n• Hiçbir şey gönderilmez: uygulamanın internet izni yok.\n\nSonraki ekranda Update Radar’ı seçip açın. Android ayarın kısıtlı olduğunu söylerse Uygulama bilgisi › ⋮ › Kısıtlı ayarlara izin ver’i açıp yeniden deneyin.
+    <string name="helper_disclosure">Update Radar, Play Store ve Galaxy Store’daki Güncelle ve “Tümünü güncelle” düğmelerine sizin yerinize dokunmak için Android’in erişilebilirlik hizmetini kullanır.\n\n• Yalnızca bu iki mağazada ve yalnızca sizin başlattığınız bir tur sırasında çalışır.\n• Yalnızca mağaza düğmelerini okur, ekranınızdaki başka hiçbir şeyi okumaz.\n• Okuduğu hiçbir şey saklanmaz ya da gönderilmez.\n• İsterseniz uygulamalarınızı ekranlarını okumadan tek tek de açar.\n• Sistem bir uygulamayı uyku moduna aldıysa, o uygulamanın Uygulama bilgileri sayfasını açar ve uyandırmak için Etkinleştir’e basar.\n\nSonraki ekranda Update Radar’ı seçip açın. Android ayarın kısıtlı olduğunu söylerse Uygulama bilgisi › ⋮ › Kısıtlı ayarlara izin ver’i açıp yeniden deneyin.
 
 Samsung: Yüklü uygulamalar › Update Radar.</string>
     <string name="helper_open_settings">Erişilebilirlik ayarlarını aç</string>
@@ -187,4 +187,61 @@ Samsung: Yüklü uygulamalar › Update Radar.</string>
     <string name="helper_done">Başlatılan güncellemeler: %1$d · Son sürümde: %2$d · Denetlenmedi: %3$d</string>
     <string name="helper_done_play">Play Store: “Tümünü güncelle”ye dokunuldu.</string>
     <string name="verified_label">Son sürüm · denetlendi: %1$s</string>
+
+    <!-- 1.3: online check, not in store, open apps one by one -->
+    <string name="online_title">Güncellemeleri kendisi bulsun</string>
+    <string name="online_desc">Çevrim içi denetimi açın: Update Radar, Galaxy Store ve Google Play’e hangi uygulamaların daha yeni sürümü olduğunu ya da kaldırıldığını sorar; artık her uygulamayı tek tek açmanız gerekmez.</string>
+    <string name="online_turn_on">Aç</string>
+    <string name="online_disclosure_title">Güncellemeler çevrim içi denetlensin mi?</string>
+    <string name="online_disclosure">Update Radar, uygulamalarınızın paket adlarını ve sürüm numaralarını Galaxy Store ve Google Play’e gönderir. Galaxy Store’a ayrıca telefon modelini, Android sürümünü ve mobil ağ kodunu, Galaxy Store’un kendisi gibi gönderir.\n\nUpdate Radar’ı açtığınızda ve hatırlatıcılarla, Wi-Fi’de denetler. Başka hiçbir şey gönderilmez. İstediğiniz zaman Ayarlar’dan kapatabilirsiniz.</string>
+    <string name="online_checking">Çevrim içi denetleniyor… %1$d / %2$d</string>
+    <string name="online_last">Çevrim içi denetlendi: %1$s</string>
+    <string name="online_check_now">Şimdi denetle</string>
+    <string name="online_setting">Güncellemeleri çevrim içi denetle</string>
+    <string name="online_setting_desc">Galaxy Store ve Google Play’e hangi uygulamaların daha yeni sürümü olduğunu ya da kaldırıldığını sorar.</string>
+    <string name="filter_updates">Güncelleme var</string>
+    <string name="filter_not_in_store">Mağazada yok</string>
+    <string name="not_in_store_label">Artık mağazasında yok</string>
+    <string name="store_version">Mağazadaki sürüm</string>
+    <string name="not_in_store_hint">Mağazası artık bu uygulamayı sunmuyor (kaldırıldı ya da ülkenizde sunulmuyor), bu yüzden oradan güncelleme almayacak. Tutun, başka yerde arayın ya da kaldırın.</string>
+    <string name="not_on_play_label">Play Store’da yok</string>
+    <string name="not_on_play_hint">Play Store bu uygulamayı sunmuyor, bu yüzden hiçbir mağaza onu güncellemeyecek. Yeni sürümleri indirdiğiniz yerden alın ya da o kaynağa artık güvenmiyorsanız kaldırın.</string>
+    <string name="on_play_hint">Play Store’da bu uygulama var. Güncellemelerini almak için Play Store’dan yükleyin.</string>
+    <string name="open_one_by_one_hint">Her uygulama 6 saniye açılır; böylece kendi güncellemesini arayıp uyarısını gösterebilir. Simgesi olmayan uygulamalar atlanır.</string>
+    <string name="helper_overlay_open">Uygulamalar açılıyor · %1$d / %2$d</string>
+    <string name="helper_done_open">Açılan: %1$d · Açılamayan: %2$d</string>
+    <string name="helper_done_missing">Artık mağazasında olmayan: %1$d</string>
+    <string name="notif_updates_text">Güncellemek için dokunun.</string>
+    <string name="filter_asleep">Uykuda</string>
+    <string name="asleep_label">Uykuda · sistem tarafından kapatıldı</string>
+    <string name="asleep_hint">Sistem bu uygulamayı nadiren açtığınız için uyku moduna aldı (Samsung derin uyku). Uykudaki bir uygulama mağazadan güncelleme almaz. Uyandırmak için Uygulama bilgileri’ni açıp Etkinleştir’e dokunun ya da ana ekrandaki “Uyandır”ı kullanın.</string>
+    <string name="asleep_desc">Sistem bu uygulamaları nadiren açtığınız için kapattı (Samsung derin uyku). Uykudaki uygulamalar mağazadan güncelleme almaz ve diğer uygulamalar onları açamaz. Yardımcı her birini tek tek uyandırır: Uygulama bilgileri sayfasını açar ve Etkinleştir’e basar. Yardımcının her çalışması, ulaştığı uygulamaları da uyandırır.</string>
+    <string name="asleep_keep">Uyanık kalmaları için Ayarlar &gt; Pil ve cihaz bakımı &gt; Pil &gt; Arka planda kullanım sınırları bölümünü açın ve “Kullanılmayan uygulamaları uyku moduna al” seçeneğini kapatın.</string>
+    <string name="helper_overlay_wake">Uygulamalar uyandırılıyor · %1$d / %2$d</string>
+    <string name="helper_done_wake">Uyandırılan: %1$d · Uyandırılamayan: %2$d</string>
+    <string name="helper_done_woken">Yol üstünde uyandırılan: %1$d</string>
+    <plurals name="updates_found">
+        <item quantity="one">%1$d uygulamanın daha yeni sürümü var</item>
+        <item quantity="other">%1$d uygulamanın daha yeni sürümü var</item>
+    </plurals>
+    <plurals name="update_found_button">
+        <item quantity="one">%1$d uygulamayı güncelle</item>
+        <item quantity="other">%1$d uygulamayı güncelle</item>
+    </plurals>
+    <plurals name="open_one_by_one">
+        <item quantity="one">%1$d uygulamayı aç</item>
+        <item quantity="other">Aşağıdaki %1$d uygulamayı tek tek aç</item>
+    </plurals>
+    <plurals name="notif_updates_title">
+        <item quantity="one">%1$d uygulamanın mağazasında güncellemesi var</item>
+        <item quantity="other">%1$d uygulamanın mağazasında güncellemesi var</item>
+    </plurals>
+    <plurals name="asleep_title">
+        <item quantity="one">%1$d uygulama uykuda</item>
+        <item quantity="other">%1$d uygulama uykuda</item>
+    </plurals>
+    <plurals name="wake_button">
+        <item quantity="one">%1$d uygulamayı uyandır</item>
+        <item quantity="other">%1$d uygulamayı uyandır</item>
+    </plurals>
 </resources>

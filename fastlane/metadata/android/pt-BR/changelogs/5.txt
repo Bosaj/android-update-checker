@@ -1,0 +1,6 @@
+1.3.0
+• Todos os apps instalados, mesmo sem ícone
+• Verificação online opcional: atualizações da Galaxy Store e apps fora das lojas, com filtros e notificação
+• Atualizar N apps: o assistente atualiza só os que têm atualização
+• Abrir apps um por um, para cada um procurar a própria atualização
+• Despertar apps colocados em suspensão extensa pela Samsung, para que as lojas possam atualizá-los

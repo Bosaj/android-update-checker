@@ -119,7 +119,7 @@
     <string name="stores">Stores</string>
     <string name="stores_desc">Open a store to use its own Updates page.</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_desc">Update Radar has no internet permission. The list of your apps never leaves the phone.</string>
+    <string name="privacy_desc">The list of your apps stays on the phone. Only when you turn on the online check are package names and version numbers sent to Galaxy Store and Google Play, to ask for newer versions.</string>
     <string name="version_line">Version %1$s · open source on GitHub (Bosaj/android-update-checker)</string>
     <string name="language">Language</string>
     <string name="language_system">Phone language</string>
@@ -139,7 +139,7 @@
     <string name="onboard_3_t">One tap to the right store</string>
     <string name="onboard_3_d">Android does not allow apps to update other apps, so Update Radar opens the exact store page. You tap Update.</string>
     <string name="onboard_4_t">Private by design</string>
-    <string name="onboard_4_d">No internet permission, no account, no tracking.</string>
+    <string name="onboard_4_d">No account, no tracking. Nothing is sent unless you turn on the online check.</string>
     <string name="onboard_start">Start scanning</string>
     <plurals name="check_all">
         <item quantity="one">Check %1$d app in its store</item>
@@ -169,16 +169,16 @@
     <string name="not_now">Not now</string>
     <string name="sort_used">Recently used first</string>
     <string name="helper_service_label">Update Radar — one-tap updates</string>
-    <string name="helper_service_desc">Presses the Update and “Update all” buttons in Play Store and Galaxy Store for you, when you start “Update everything” or “Check all” in Update Radar. It works only inside those two stores and only during a run you start. It reads only the stores’ buttons and sends nothing: Update Radar has no internet permission.</string>
+    <string name="helper_service_desc">Presses the Update and “Update all” buttons in Play Store and Galaxy Store for you, when you start “Update everything” or “Check all” in Update Radar. It works only inside those two stores and only during a run you start. It reads only the stores’ buttons and sends nothing it reads. It also opens your apps one by one when you start “Open apps one by one”, without reading their screens. If the system put an app to sleep, it first opens that app’s App info page in Settings and presses Enable.</string>
     <string name="helper_overlay">Update Radar · %1$d / %2$d</string>
     <string name="update_everything">Update everything</string>
-    <string name="update_everything_hint">Presses “Update all” in Play Store, then Update on every Galaxy Store app that needs it. Watch the pill at the bottom and tap Stop at any time.</string>
+    <string name="update_everything_hint">Presses “Update all” in Play Store, then Update on every Galaxy Store app that needs it. Watch the pill at the bottom and tap Stop at any time. Asleep apps are woken first.</string>
     <string name="helper_turn_on">Turn on one-tap updates</string>
     <string name="helper_title">One-tap updates</string>
     <string name="helper_desc_off">Let Update Radar press the stores’ Update buttons for you, so 250 apps take one tap instead of 250.</string>
     <string name="helper_on">One-tap updates are on. Turn them off in Android’s accessibility settings at any time.</string>
     <string name="helper_disclosure_title">Turn on one-tap updates?</string>
-    <string name="helper_disclosure">Update Radar will use Android’s accessibility service to press the Update and “Update all” buttons in Play Store and Galaxy Store for you.\n\n• It works only inside those two stores, and only during a run you start.\n• It reads only the stores’ buttons, nothing else on your screen.\n• Nothing is sent anywhere: the app has no internet permission.\n\nOn the next screen choose Update Radar and turn it on. If Android says the setting is restricted, open App info › ⋮ › Allow restricted settings, then try again.
+    <string name="helper_disclosure">Update Radar will use Android’s accessibility service to press the Update and “Update all” buttons in Play Store and Galaxy Store for you.\n\n• It works only inside those two stores, and only during a run you start.\n• It reads only the stores’ buttons, nothing else on your screen.\n• Nothing it reads is stored or sent anywhere.\n• When you ask, it also opens your apps one by one, without reading their screens.\n• If the system put an app to sleep, it opens that app’s App info page and presses Enable to wake it.\n\nOn the next screen choose Update Radar and turn it on. If Android says the setting is restricted, open App info › ⋮ › Allow restricted settings, then try again.
 
 Samsung: Installed apps › Update Radar.</string>
     <string name="helper_open_settings">Open accessibility settings</string>
@@ -187,4 +187,61 @@ Samsung: Installed apps › Update Radar.</string>
     <string name="helper_done">Updates started: %1$d · On latest version: %2$d · Not checked: %3$d</string>
     <string name="helper_done_play">Play Store: “Update all” pressed.</string>
     <string name="verified_label">On latest version · checked %1$s</string>
+
+    <!-- 1.3: online check, not in store, open apps one by one -->
+    <string name="online_title">Find updates by itself</string>
+    <string name="online_desc">Turn on the online check: Update Radar asks Galaxy Store and Google Play which apps have a newer version or were removed, so you no longer open each app to find out.</string>
+    <string name="online_turn_on">Turn on</string>
+    <string name="online_disclosure_title">Check online for updates?</string>
+    <string name="online_disclosure">Update Radar will send the package names and version numbers of your apps to Galaxy Store and Google Play. For Galaxy Store it also sends your phone model, Android version and mobile network code, as Galaxy Store itself does.\n\nIt checks when you open Update Radar and with the reminders, on Wi-Fi. Nothing else is sent. You can turn it off in Settings at any time.</string>
+    <string name="online_checking">Checking online… %1$d of %2$d</string>
+    <string name="online_last">Checked online at %1$s</string>
+    <string name="online_check_now">Check now</string>
+    <string name="online_setting">Check online for updates</string>
+    <string name="online_setting_desc">Asks Galaxy Store and Google Play which apps have a newer version or were removed.</string>
+    <string name="filter_updates">Update available</string>
+    <string name="filter_not_in_store">Not in store</string>
+    <string name="not_in_store_label">No longer in its store</string>
+    <string name="store_version">Version in the store</string>
+    <string name="not_in_store_hint">Its store no longer has this app (removed, or not offered in your country), so it will get no more updates from there. Keep it, look for it elsewhere, or uninstall it.</string>
+    <string name="not_on_play_label">Not on Play Store</string>
+    <string name="not_on_play_hint">Play Store does not have this app, so no store will update it. Get new versions from where you downloaded it, or uninstall it if you no longer trust that source.</string>
+    <string name="on_play_hint">Play Store has this app. Install it from Play Store to get its updates.</string>
+    <string name="open_one_by_one_hint">Each app opens for 6 seconds, so it can check for its own update and show its prompt. Apps without an icon are skipped.</string>
+    <string name="helper_overlay_open">Opening apps · %1$d / %2$d</string>
+    <string name="helper_done_open">Apps opened: %1$d · Could not open: %2$d</string>
+    <string name="helper_done_missing">No longer in their store: %1$d</string>
+    <string name="notif_updates_text">Tap to update them.</string>
+    <string name="filter_asleep">Asleep</string>
+    <string name="asleep_label">Asleep · turned off by the system</string>
+    <string name="asleep_hint">The system put this app to sleep because you rarely open it (Samsung’s deep sleep). An asleep app gets no store updates. Open App info and tap Enable to wake it, or use “Wake” on the home screen.</string>
+    <string name="asleep_desc">The system turned these apps off because you rarely open them (Samsung’s deep sleep). Asleep apps get no store updates, and other apps cannot open them. The helper wakes each one: it opens the app’s App info page and presses Enable. Every helper run also wakes the apps it reaches.</string>
+    <string name="asleep_keep">To keep them awake, open Settings &gt; Battery and device care &gt; Battery &gt; Background usage limits, and turn off “Put unused apps to sleep”.</string>
+    <string name="helper_overlay_wake">Waking apps · %1$d / %2$d</string>
+    <string name="helper_done_wake">Woken: %1$d · Could not wake: %2$d</string>
+    <string name="helper_done_woken">Woken from sleep on the way: %1$d</string>
+    <plurals name="updates_found">
+        <item quantity="one">%1$d app has a newer version</item>
+        <item quantity="other">%1$d apps have a newer version</item>
+    </plurals>
+    <plurals name="update_found_button">
+        <item quantity="one">Update %1$d app</item>
+        <item quantity="other">Update %1$d apps</item>
+    </plurals>
+    <plurals name="open_one_by_one">
+        <item quantity="one">Open %1$d app</item>
+        <item quantity="other">Open the %1$d apps below one by one</item>
+    </plurals>
+    <plurals name="notif_updates_title">
+        <item quantity="one">%1$d app has an update in its store</item>
+        <item quantity="other">%1$d apps have an update in their store</item>
+    </plurals>
+    <plurals name="asleep_title">
+        <item quantity="one">%1$d app is asleep</item>
+        <item quantity="other">%1$d apps are asleep</item>
+    </plurals>
+    <plurals name="wake_button">
+        <item quantity="one">Wake %1$d app</item>
+        <item quantity="other">Wake %1$d apps</item>
+    </plurals>
 </resources>

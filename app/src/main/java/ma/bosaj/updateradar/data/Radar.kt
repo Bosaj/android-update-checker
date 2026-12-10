@@ -29,22 +29,47 @@ object Radar {
      * AGING: in between.
      */
     fun freshness(app: InstalledApp, now: Long, agingAfterDays: Int, staleAfterDays: Int): Freshness {
+        // Its store offers a newer version: it needs an update, however recent the last one was.
+        if (app.latestVersion != null) return Freshness.STALE
         // Old but confirmed by its store to be the latest version: nothing to update.
         if (isVerified(app, now)) return Freshness.FRESH
         val d = daysSince(app.lastUpdate, now)
-        return when {
+        val byDate = when {
             d >= staleAfterDays -> Freshness.STALE
             d >= agingAfterDays -> Freshness.AGING
             else -> Freshness.FRESH
+        }
+        // No store has it any more, so no store can update it: it is shown apart, not counted as stale.
+        return if (app.notInStore && byDate == Freshness.STALE) Freshness.AGING else byDate
+    }
+
+    /**
+     * Applies the saved store answers to a new scan. An answer counts only for the version code it was
+     * made for: once the app is updated, the old answer no longer says anything about it.
+     */
+    fun withChecks(apps: List<InstalledApp>, checks: Map<String, StoreCheck>): List<InstalledApp> = apps.map { app ->
+        // Start clean, so applying the answers twice gives the same result.
+        val a = app.copy(verifiedAt = 0L, latestVersion = null, notInStore = false, onPlay = false)
+        val c = checks[a.packageName]?.takeIf { it.code == a.versionCode } ?: return@map a
+        when (c.status) {
+            StoreStatus.CURRENT -> a.copy(verifiedAt = c.at)
+            StoreStatus.UPDATE -> a.copy(latestVersion = c.latest)
+            // A system app missing from a store is part of the phone, updated with it, not removed.
+            StoreStatus.MISSING -> if (a.isSystem) a else a.copy(notInStore = true)
+            StoreStatus.LISTED -> if (a.store == Store.SIDELOADED) a.copy(onPlay = true) else a
         }
     }
 
     enum class Sort { STALEST, RECENT, NAME, USED }
 
+    /** Extra list filters next to "Stale". */
+    enum class Special { UPDATES, NOT_IN_STORE, ASLEEP }
+
     data class Filter(
         val query: String = "",
         val store: Store? = null,
         val onlyStale: Boolean = false,
+        val special: Special? = null,
     )
 
     fun apply(
@@ -62,6 +87,14 @@ object Radar {
             .filter { filter.store == null || it.store == filter.store }
             .filter { q.isEmpty() || it.label.lowercase().contains(q) || it.packageName.contains(q) }
             .filter { !filter.onlyStale || freshness(it, now, agingAfterDays, staleAfterDays) == Freshness.STALE }
+            .filter {
+                when (filter.special) {
+                    null -> true
+                    Special.UPDATES -> it.latestVersion != null
+                    Special.NOT_IN_STORE -> it.notInStore
+                    Special.ASLEEP -> it.asleep
+                }
+            }
             .sortedWith(
                 when (sort) {
                     Sort.STALEST -> compareBy<InstalledApp> { it.lastUpdate }.thenBy { it.label.lowercase() }
@@ -74,7 +107,19 @@ object Radar {
             .toList()
     }
 
-    data class Summary(val total: Int, val fresh: Int, val aging: Int, val stale: Int, val byStore: Map<Store, Int>)
+    data class Summary(
+        val total: Int,
+        val fresh: Int,
+        val aging: Int,
+        val stale: Int,
+        val byStore: Map<Store, Int>,
+        /** Apps whose store offers a newer version (online check). */
+        val updates: Int = 0,
+        /** Apps their store no longer has. */
+        val notInStore: Int = 0,
+        /** Apps the system turned off until used (Samsung's deep sleep). */
+        val asleep: Int = 0,
+    )
 
     fun summary(apps: List<InstalledApp>, now: Long, agingAfterDays: Int, staleAfterDays: Int, ignored: Set<String>): Summary {
         val visible = apps.filter { it.packageName !in ignored }
@@ -85,6 +130,9 @@ object Radar {
             aging = counts[Freshness.AGING] ?: 0,
             stale = counts[Freshness.STALE] ?: 0,
             byStore = visible.groupingBy { it.store }.eachCount(),
+            updates = visible.count { it.latestVersion != null },
+            notInStore = visible.count { it.notInStore },
+            asleep = visible.count { it.asleep },
         )
     }
 

@@ -19,11 +19,16 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
@@ -53,6 +58,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +89,7 @@ import ma.bosaj.updateradar.ui.UiState
 import ma.bosaj.updateradar.ui.components.AppIcon
 import ma.bosaj.updateradar.ui.components.FreshDot
 import ma.bosaj.updateradar.ui.components.HelperDisclosure
+import ma.bosaj.updateradar.ui.components.OnlineDisclosure
 import ma.bosaj.updateradar.ui.components.RadarScope
 import ma.bosaj.updateradar.ui.components.Stat
 import ma.bosaj.updateradar.ui.components.StoreChip
@@ -99,6 +106,16 @@ import java.util.Date
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreen(vm: RadarViewModel, ui: UiState, s: RadarSettings) {
+    val listState = rememberLazyListState()
+    // When a helper run ends, its result card sits near the top: scroll there so it is seen.
+    val helperFinishedAt = StoreHelperService.progress.collectAsStateWithLifecycle().value.finishedAt
+    LaunchedEffect(helperFinishedAt) {
+        if (helperFinishedAt != 0L) {
+            // Scan again at once: the run may have woken apps or updated some.
+            vm.refresh()
+            listState.animateScrollToItem(0)
+        }
+    }
     val now = remember(ui.apps) { System.currentTimeMillis() }
     val summary = remember(ui.apps, s) { Radar.summary(ui.apps, now, s.agingAfterDays, s.staleAfterDays, s.ignored) }
     val list = remember(ui.apps, ui.filter, ui.sort, s) {
@@ -144,6 +161,7 @@ fun HomeScreen(vm: RadarViewModel, ui: UiState, s: RadarSettings) {
         LazyColumn(
             // Centred and capped on tablets and in landscape, full width on phones.
             Modifier.fillMaxSize().padding(pad).wrapContentWidth().widthIn(max = 720.dp),
+            state = listState,
             contentPadding = PaddingValues(bottom = 96.dp),
         ) {
             item {
@@ -178,6 +196,8 @@ fun HomeScreen(vm: RadarViewModel, ui: UiState, s: RadarSettings) {
                     Stat(summary.total, stringResource(R.string.total), MaterialTheme.colorScheme.onSurface)
                 }
                 HelperResult(vm)
+                OnlineCard(vm, ui, s, summary.updates)
+                if (summary.asleep > 0) AsleepCard(vm, ui, summary.asleep)
                 HonestyCard(vm, ui, summary.stale)
                 TabRow(selectedTabIndex = ui.tab.ordinal, containerColor = MaterialTheme.colorScheme.background) {
                     Tab(ui.tab == RadarTab.APPS, onClick = { vm.tab(RadarTab.APPS) }, text = { Text(stringResource(R.string.tab_apps)) })
@@ -188,7 +208,8 @@ fun HomeScreen(vm: RadarViewModel, ui: UiState, s: RadarSettings) {
             }
 
             if (ui.tab == RadarTab.APPS) {
-                item { Filters(vm, ui, summary.byStore) }
+                item { Filters(vm, ui, summary) }
+                if (list.any { it.launchable }) item { OpenOneByOne(vm, ui, list) }
                 if (list.isEmpty() && !ui.loading) item {
                     if (ui.apps.isEmpty() && !s.includeSystem) {
                         Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -305,21 +326,190 @@ private fun HelperResult(vm: RadarViewModel) {
     ) {
         Column(Modifier.padding(16.dp)) {
             if (p.running) {
-                Text(stringResource(R.string.helper_running, (p.done + 1).coerceAtMost(p.total), p.total), style = MaterialTheme.typography.titleMedium)
+                val n = (p.done + 1).coerceAtMost(p.total)
+                Text(
+                    stringResource(
+                        when {
+                            p.wakeRun -> R.string.helper_overlay_wake
+                            p.launchRun -> R.string.helper_overlay_open
+                            else -> R.string.helper_running
+                        },
+                        n,
+                        p.total,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                if (p.current.isNotEmpty()) Text(p.current, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 LinearProgressIndicator(progress = { if (p.total == 0) 0f else p.done.toFloat() / p.total }, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
                 OutlinedButton(onClick = vm::stopHelper) { Text(stringResource(R.string.stop)) }
             } else {
                 Text(stringResource(R.string.helper_done_title), style = MaterialTheme.typography.titleMedium)
                 if (p.playUpdateAll) Text(stringResource(R.string.helper_done_play), modifier = Modifier.padding(top = 4.dp))
-                Text(stringResource(R.string.helper_done, p.updated, p.upToDate, p.unknown), modifier = Modifier.padding(top = 4.dp))
+                when {
+                    p.wakeRun -> Text(stringResource(R.string.helper_done_wake, p.woken, p.unknown), modifier = Modifier.padding(top = 4.dp))
+                    p.launchRun -> Text(stringResource(R.string.helper_done_open, p.opened, p.unknown), modifier = Modifier.padding(top = 4.dp))
+                    else -> Text(stringResource(R.string.helper_done, p.updated, p.upToDate, p.unknown), modifier = Modifier.padding(top = 4.dp))
+                }
+                if (!p.wakeRun && p.woken > 0) Text(stringResource(R.string.helper_done_woken, p.woken), modifier = Modifier.padding(top = 4.dp))
+                if (p.missing > 0) Text(stringResource(R.string.helper_done_missing, p.missing), modifier = Modifier.padding(top = 4.dp))
                 TextButton(onClick = vm::acknowledgeHelper, modifier = Modifier.padding(top = 4.dp)) { Text(stringResource(R.string.close)) }
             }
         }
     }
 }
 
+/** The opt-in online check: an invitation while off, then its progress, its answer and "Update N apps". */
 @Composable
-private fun Filters(vm: RadarViewModel, ui: UiState, byStore: Map<Store, Int>) {
+private fun OnlineCard(vm: RadarViewModel, ui: UiState, s: RadarSettings, updates: Int) {
+    var askOnline by remember { mutableStateOf(false) }
+    var disclose by remember { mutableStateOf(false) }
+    if (askOnline) OnlineDisclosure(onConfirm = { vm.setOnlineCheck(true) }, onDismiss = { askOnline = false })
+    if (disclose) HelperDisclosure { disclose = false }
+    Card(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.CloudSync, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    when {
+                        !s.onlineCheck -> stringResource(R.string.online_title)
+                        updates > 0 -> pluralStringResource(R.plurals.updates_found, updates, updates)
+                        else -> stringResource(R.string.online_setting)
+                    },
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            when {
+                !s.onlineCheck -> {
+                    Text(stringResource(R.string.online_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+                    FilledTonalButton(onClick = { askOnline = true }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(48.dp)) {
+                        Text(stringResource(R.string.online_turn_on))
+                    }
+                }
+                ui.onlineChecking -> {
+                    Text(
+                        stringResource(R.string.online_checking, ui.onlineDone, ui.onlineTotal),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    LinearProgressIndicator(
+                        progress = { if (ui.onlineTotal == 0) 0f else ui.onlineDone.toFloat() / ui.onlineTotal },
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    )
+                }
+                else -> {
+                    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (s.lastOnlineAt > 0) {
+                            Text(
+                                stringResource(R.string.online_last, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(s.lastOnlineAt))),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f),
+                            )
+                        } else {
+                            Spacer(Modifier.weight(1f))
+                        }
+                        TextButton(onClick = vm::checkOnline) { Text(stringResource(R.string.online_check_now)) }
+                    }
+                    if (updates > 0) {
+                        Button(
+                            onClick = { if (!(ui.helperEnabled && vm.updateFound())) { if (ui.helperEnabled) vm.special(Radar.Special.UPDATES) else disclose = true } },
+                            modifier = Modifier.fillMaxWidth().height(52.dp),
+                        ) {
+                            Icon(Icons.Rounded.TouchApp, null, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(pluralStringResource(R.plurals.update_found_button, updates, updates), fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Apps the system put to sleep (Samsung's deep sleep): they get no store updates and cannot be opened, so
+ * the helper wakes them on their App info pages. Also says how to stop the system doing it again.
+ */
+@Composable
+private fun AsleepCard(vm: RadarViewModel, ui: UiState, asleep: Int) {
+    var disclose by remember { mutableStateOf(false) }
+    if (disclose) HelperDisclosure { disclose = false }
+    Card(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Bedtime, null, tint = LocalRadar.current.aging, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(12.dp))
+                Text(pluralStringResource(R.plurals.asleep_title, asleep, asleep), style = MaterialTheme.typography.titleMedium)
+            }
+            Text(
+                stringResource(R.string.asleep_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { if (!(ui.helperEnabled && vm.wakeAsleep())) disclose = true },
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) {
+                    Icon(Icons.Rounded.WbSunny, null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(pluralStringResource(R.plurals.wake_button, asleep, asleep), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (ui.filter.special != Radar.Special.ASLEEP) {
+                    OutlinedButton(onClick = { vm.special(Radar.Special.ASLEEP) }, modifier = Modifier.height(48.dp)) {
+                        Text(stringResource(R.string.filter_asleep), maxLines = 1)
+                    }
+                }
+            }
+            Text(
+                stringResource(R.string.asleep_keep),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+        }
+    }
+}
+
+/** Opens each app in the list for a few seconds, so each one's own update check runs, as done by hand. */
+@Composable
+private fun OpenOneByOne(vm: RadarViewModel, ui: UiState, list: List<InstalledApp>) {
+    var disclose by remember { mutableStateOf(false) }
+    if (disclose) HelperDisclosure { disclose = false }
+    val count = list.count { it.launchable }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        OutlinedButton(
+            onClick = { if (!(ui.helperEnabled && vm.openAppsOneByOne(list))) disclose = true },
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+        ) {
+            Icon(Icons.Rounded.Apps, null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(pluralStringResource(R.plurals.open_one_by_one, count, count), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text(
+            stringResource(R.string.open_one_by_one_hint),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 6.dp, bottom = 8.dp),
+        )
+    }
+}
+
+@Composable
+private fun Filters(vm: RadarViewModel, ui: UiState, summary: Radar.Summary) {
+    val byStore = summary.byStore
     var sortOpen by remember { mutableStateOf(false) }
     Column(Modifier.padding(top = 8.dp)) {
         Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -348,7 +538,32 @@ private fun Filters(vm: RadarViewModel, ui: UiState, byStore: Map<Store, Int>) {
         }
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
-                FilterChip(ui.filter.store == null && !ui.filter.onlyStale, onClick = { vm.store(null); vm.onlyStale(false) }, label = { Text(stringResource(R.string.all)) })
+                FilterChip(
+                    ui.filter.store == null && !ui.filter.onlyStale && ui.filter.special == null,
+                    onClick = { vm.store(null); vm.onlyStale(false); vm.special(null) },
+                    label = { Text(stringResource(R.string.all)) },
+                )
+            }
+            if (summary.updates > 0 || ui.filter.special == Radar.Special.UPDATES) item {
+                FilterChip(
+                    ui.filter.special == Radar.Special.UPDATES,
+                    onClick = { vm.special(if (ui.filter.special == Radar.Special.UPDATES) null else Radar.Special.UPDATES) },
+                    label = { Text(stringResource(R.string.store_count, stringResource(R.string.filter_updates), summary.updates)) },
+                )
+            }
+            if (summary.notInStore > 0 || ui.filter.special == Radar.Special.NOT_IN_STORE) item {
+                FilterChip(
+                    ui.filter.special == Radar.Special.NOT_IN_STORE,
+                    onClick = { vm.special(if (ui.filter.special == Radar.Special.NOT_IN_STORE) null else Radar.Special.NOT_IN_STORE) },
+                    label = { Text(stringResource(R.string.store_count, stringResource(R.string.filter_not_in_store), summary.notInStore)) },
+                )
+            }
+            if (summary.asleep > 0 || ui.filter.special == Radar.Special.ASLEEP) item {
+                FilterChip(
+                    ui.filter.special == Radar.Special.ASLEEP,
+                    onClick = { vm.special(if (ui.filter.special == Radar.Special.ASLEEP) null else Radar.Special.ASLEEP) },
+                    label = { Text(stringResource(R.string.store_count, stringResource(R.string.filter_asleep), summary.asleep)) },
+                )
             }
             item {
                 FilterChip(ui.filter.onlyStale, onClick = { vm.onlyStale(!ui.filter.onlyStale) }, label = { Text(stringResource(R.string.only_stale)) })
@@ -395,6 +610,37 @@ private fun AppRow(app: InstalledApp, now: Long, s: RadarSettings, vm: RadarView
                 Spacer(Modifier.width(8.dp))
                 val used = if (app.lastUsed > 0) "  ·  " + stringResource(R.string.used_ago, daysAgo(Radar.daysSince(app.lastUsed, now))) else ""
                 Text("v${app.versionName}$used", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            // What the stores said online: a newer version, or no longer there.
+            app.latestVersion?.let {
+                Text(
+                    stringResource(R.string.filter_updates) + "  ·  v$it",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = LocalRadar.current.stale,
+                    modifier = Modifier.padding(top = 2.dp),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (app.asleep) {
+                Text(
+                    stringResource(R.string.asleep_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = LocalRadar.current.aging,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+            if (app.notInStore) {
+                Text(
+                    // For an app installed outside the stores, "not found" means Play Store never had it.
+                    stringResource(if (app.outsideStores) R.string.not_on_play_label else R.string.not_in_store_label),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
             }
         }
         IconButton(onClick = { StoreLinks.openStorePage(context, app.packageName, app.store, vm.ui.value.galaxyInstalled) }) {

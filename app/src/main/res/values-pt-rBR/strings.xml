@@ -130,7 +130,7 @@
     <string name="stores">Lojas</string>
     <string name="stores_desc">Abra uma loja para usar a própria página de atualizações dela.</string>
     <string name="privacy">Privacidade</string>
-    <string name="privacy_desc">O Update Radar não tem permissão de internet. A lista dos seus apps nunca sai do celular.</string>
+    <string name="privacy_desc">A lista dos seus apps fica no celular. Só com a verificação online ativada, nomes de pacote e números de versão são enviados à Galaxy Store e ao Google Play para perguntar por versões mais novas.</string>
     <string name="version_line">Versão %1$s · código aberto no GitHub (Bosaj/android-update-checker)</string>
     <string name="language">Idioma</string>
     <string name="language_system">Idioma do celular</string>
@@ -150,7 +150,7 @@
     <string name="onboard_3_t">Um toque até a loja certa</string>
     <string name="onboard_3_d">O Android não permite que apps atualizem outros apps, então o Update Radar abre a página exata da loja. Você toca em Atualizar.</string>
     <string name="onboard_4_t">Privado desde o início</string>
-    <string name="onboard_4_d">Sem permissão de internet, sem conta, sem rastreamento.</string>
+    <string name="onboard_4_d">Sem conta, sem rastreamento. Nada é enviado, a menos que você ative a verificação online.</string>
     <string name="onboard_start">Começar a verificação</string>
     <plurals name="check_all">
         <item quantity="one">Verificar %1$d app na loja</item>
@@ -182,16 +182,16 @@
     <string name="not_now">Agora não</string>
     <string name="sort_used">Usados recentemente primeiro</string>
     <string name="helper_service_label">Update Radar — atualizar com um toque</string>
-    <string name="helper_service_desc">Toca por você nos botões Atualizar e “Atualizar tudo” da Play Store e da Galaxy Store quando você inicia “Atualizar tudo” ou “Verificar todos” no Update Radar. Só age dentro dessas duas lojas e só durante uma rodada que você inicia. Só lê os botões da loja e não envia nada: o Update Radar não tem permissão de internet.</string>
+    <string name="helper_service_desc">Toca por você nos botões Atualizar e “Atualizar tudo” da Play Store e da Galaxy Store quando você inicia “Atualizar tudo” ou “Verificar todos” no Update Radar. Só age dentro dessas duas lojas e só durante uma rodada que você inicia. Só lê os botões da loja e não envia nada do que lê. Também abre seus apps um por um quando você inicia “Abrir apps um por um”, sem ler as telas deles. Se o sistema colocou um app em suspensão, ele primeiro abre a página Informações do aplicativo nas Configurações e toca em Ativar.</string>
     <string name="helper_overlay">Update Radar · %1$d / %2$d</string>
     <string name="update_everything">Atualizar tudo de uma vez</string>
-    <string name="update_everything_hint">Toca em “Atualizar tudo” na Play Store e depois em Atualizar em cada app da Galaxy Store que precisar. Acompanhe a pílula embaixo e toque em Parar quando quiser.</string>
+    <string name="update_everything_hint">Toca em “Atualizar tudo” na Play Store e depois em Atualizar em cada app da Galaxy Store que precisar. Acompanhe a pílula embaixo e toque em Parar quando quiser. Apps em suspensão são despertados primeiro.</string>
     <string name="helper_turn_on">Ativar atualizar com um toque</string>
     <string name="helper_title">Atualizar com um toque</string>
     <string name="helper_desc_off">Deixe o Update Radar tocar nos botões Atualizar das lojas por você: 250 apps com um toque em vez de 250.</string>
     <string name="helper_on">Atualizar com um toque está ativado. Desative quando quiser nas configurações de acessibilidade do Android.</string>
     <string name="helper_disclosure_title">Ativar atualizar com um toque?</string>
-    <string name="helper_disclosure">O Update Radar vai usar o serviço de acessibilidade do Android para tocar por você nos botões Atualizar e “Atualizar tudo” da Play Store e da Galaxy Store.\n\n• Só age dentro dessas duas lojas e só durante uma rodada que você inicia.\n• Só lê os botões das lojas, nada mais da sua tela.\n• Nada é enviado: o app não tem permissão de internet.\n\nNa próxima tela escolha Update Radar e ative. Se o Android disser que a configuração é restrita, abra Informações do app › ⋮ › Permitir configurações restritas e tente de novo.
+    <string name="helper_disclosure">O Update Radar vai usar o serviço de acessibilidade do Android para tocar por você nos botões Atualizar e “Atualizar tudo” da Play Store e da Galaxy Store.\n\n• Só age dentro dessas duas lojas e só durante uma rodada que você inicia.\n• Só lê os botões das lojas, nada mais da sua tela.\n• Nada do que ele lê é salvo ou enviado.\n• Se você pedir, também abre seus apps um por um, sem ler as telas deles.\n• Se o sistema colocou um app em suspensão, ele abre a página Informações do aplicativo e toca em Ativar para despertá-lo.\n\nNa próxima tela escolha Update Radar e ative. Se o Android disser que a configuração é restrita, abra Informações do app › ⋮ › Permitir configurações restritas e tente de novo.
 
 Samsung: Apps instalados › Update Radar.</string>
     <string name="helper_open_settings">Abrir configurações de acessibilidade</string>
@@ -200,4 +200,67 @@ Samsung: Apps instalados › Update Radar.</string>
     <string name="helper_done">Atualizações iniciadas: %1$d · Na última versão: %2$d · Não verificados: %3$d</string>
     <string name="helper_done_play">Play Store: “Atualizar tudo” tocado.</string>
     <string name="verified_label">Última versão · verificado %1$s</string>
+
+    <!-- 1.3: online check, not in store, open apps one by one -->
+    <string name="online_title">Encontrar atualizações sozinho</string>
+    <string name="online_desc">Ative a verificação online: o Update Radar pergunta à Galaxy Store e ao Google Play quais apps têm uma versão mais nova ou foram removidos, então você não precisa mais abrir cada app.</string>
+    <string name="online_turn_on">Ativar</string>
+    <string name="online_disclosure_title">Verificar atualizações online?</string>
+    <string name="online_disclosure">O Update Radar vai enviar os nomes de pacote e os números de versão dos seus apps à Galaxy Store e ao Google Play. Para a Galaxy Store também envia o modelo do celular, a versão do Android e o código da rede móvel, como a própria Galaxy Store faz.\n\nEle verifica quando você abre o Update Radar e com os lembretes, no Wi-Fi. Nada mais é enviado. Você pode desativar nas Configurações a qualquer momento.</string>
+    <string name="online_checking">Verificando online… %1$d de %2$d</string>
+    <string name="online_last">Verificado online às %1$s</string>
+    <string name="online_check_now">Verificar agora</string>
+    <string name="online_setting">Verificar atualizações online</string>
+    <string name="online_setting_desc">Pergunta à Galaxy Store e ao Google Play quais apps têm uma versão mais nova ou foram removidos.</string>
+    <string name="filter_updates">Atualização disponível</string>
+    <string name="filter_not_in_store">Fora da loja</string>
+    <string name="not_in_store_label">Não está mais na loja</string>
+    <string name="store_version">Versão na loja</string>
+    <string name="not_in_store_hint">A loja não tem mais este app (removido, ou não oferecido no seu país), então ele não receberá mais atualizações de lá. Mantenha, procure em outro lugar ou desinstale.</string>
+    <string name="not_on_play_label">Não está na Play Store</string>
+    <string name="not_on_play_hint">A Play Store não tem este app, então nenhuma loja vai atualizá-lo. Baixe as novas versões de onde você o baixou, ou desinstale se não confia mais nessa fonte.</string>
+    <string name="on_play_hint">A Play Store tem este app. Instale pela Play Store para receber as atualizações.</string>
+    <string name="open_one_by_one_hint">Cada app abre por 6 segundos, para procurar a própria atualização e mostrar o aviso. Apps sem ícone são pulados.</string>
+    <string name="helper_overlay_open">Abrindo apps · %1$d / %2$d</string>
+    <string name="helper_done_open">Apps abertos: %1$d · Não foi possível abrir: %2$d</string>
+    <string name="helper_done_missing">Não estão mais na loja: %1$d</string>
+    <string name="notif_updates_text">Toque para atualizar.</string>
+    <string name="filter_asleep">Em suspensão</string>
+    <string name="asleep_label">Em suspensão · desativado pelo sistema</string>
+    <string name="asleep_hint">O sistema colocou este app em suspensão porque você quase não o abre (suspensão extensa da Samsung). Um app em suspensão não recebe atualizações da loja. Abra Informações do aplicativo e toque em Ativar para despertá-lo, ou use “Despertar” na tela inicial.</string>
+    <string name="asleep_desc">O sistema desativou estes apps porque você quase não os abre (suspensão extensa da Samsung). Apps em suspensão não recebem atualizações da loja e outros apps não conseguem abri-los. O assistente desperta um por um: abre a página Informações do aplicativo e toca em Ativar. Cada execução do assistente também desperta os apps pelos quais passa.</string>
+    <string name="asleep_keep">Para mantê-los ativos, abra Configurações &gt; Assistência do aparelho e bateria &gt; Bateria &gt; Limites de uso em segundo plano e desative “Suspender aplicativos não usados”.</string>
+    <string name="helper_overlay_wake">Despertando apps · %1$d / %2$d</string>
+    <string name="helper_done_wake">Despertados: %1$d · Não despertados: %2$d</string>
+    <string name="helper_done_woken">Despertados no caminho: %1$d</string>
+    <plurals name="updates_found">
+        <item quantity="one">%1$d app tem uma versão mais nova</item>
+        <item quantity="many">%1$d apps têm uma versão mais nova</item>
+        <item quantity="other">%1$d apps têm uma versão mais nova</item>
+    </plurals>
+    <plurals name="update_found_button">
+        <item quantity="one">Atualizar %1$d app</item>
+        <item quantity="many">Atualizar %1$d apps</item>
+        <item quantity="other">Atualizar %1$d apps</item>
+    </plurals>
+    <plurals name="open_one_by_one">
+        <item quantity="one">Abrir %1$d app</item>
+        <item quantity="many">Abrir os %1$d apps abaixo um por um</item>
+        <item quantity="other">Abrir os %1$d apps abaixo um por um</item>
+    </plurals>
+    <plurals name="notif_updates_title">
+        <item quantity="one">%1$d app tem uma atualização na loja</item>
+        <item quantity="many">%1$d apps têm uma atualização na loja</item>
+        <item quantity="other">%1$d apps têm uma atualização na loja</item>
+    </plurals>
+    <plurals name="asleep_title">
+        <item quantity="one">%1$d app em suspensão</item>
+        <item quantity="many">%1$d apps em suspensão</item>
+        <item quantity="other">%1$d apps em suspensão</item>
+    </plurals>
+    <plurals name="wake_button">
+        <item quantity="one">Despertar %1$d app</item>
+        <item quantity="many">Despertar %1$d apps</item>
+        <item quantity="other">Despertar %1$d apps</item>
+    </plurals>
 </resources>

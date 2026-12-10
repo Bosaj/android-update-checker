@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  One-tap updates. The helper only receives events from Play Store and Galaxy Store, and the service
-  ignores them unless the user has started a run. It reads button labels and view ids, nothing else.
+  One-tap updates. The helper only receives events from Play Store, Galaxy Store and Settings (where it
+  wakes an app the system put to sleep, on that app's App info page), and the service ignores them unless
+  the user has started a run. It reads button labels and view ids, nothing else.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -13,5 +14,5 @@
     android:description="@string/helper_service_desc"
     android:isAccessibilityTool="false"
     android:notificationTimeout="250"
-    android:packageNames="com.android.vending,com.sec.android.app.samsungapps"
+    android:packageNames="com.android.vending,com.sec.android.app.samsungapps,com.android.settings"
     tools:ignore="UnusedAttribute" />

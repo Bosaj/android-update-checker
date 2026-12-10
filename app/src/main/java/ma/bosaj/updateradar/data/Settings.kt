@@ -24,6 +24,9 @@ data class RadarSettings(
     val ignored: Set<String> = emptySet(),
     val onboarded: Boolean = false,
     val lastScanAt: Long = 0L,
+    /** Opt-in: ask Galaxy Store and Google Play online which apps have an update or are gone. */
+    val onlineCheck: Boolean = false,
+    val lastOnlineAt: Long = 0L,
     /** False only for the placeholder used before DataStore has been read. */
     val loaded: Boolean = false,
 )
@@ -39,6 +42,8 @@ class SettingsRepo(private val context: Context) {
         val ignored = stringSetPreferencesKey("ignored")
         val onboarded = booleanPreferencesKey("onboarded")
         val lastScan = longPreferencesKey("last_scan_at")
+        val online = booleanPreferencesKey("online_check")
+        val lastOnline = longPreferencesKey("last_online_at")
     }
 
     val flow: Flow<RadarSettings> = context.store.data.map { p -> p.toSettings() }
@@ -55,6 +60,8 @@ class SettingsRepo(private val context: Context) {
         ignored = this[K.ignored] ?: emptySet(),
         onboarded = this[K.onboarded] ?: false,
         lastScanAt = this[K.lastScan] ?: 0L,
+        onlineCheck = this[K.online] ?: false,
+        lastOnlineAt = this[K.lastOnline] ?: 0L,
         loaded = true,
     )
 
@@ -68,6 +75,8 @@ class SettingsRepo(private val context: Context) {
     suspend fun setIncludeSystem(on: Boolean) = context.store.edit { it[K.system] = on }
     suspend fun setOnboarded() = context.store.edit { it[K.onboarded] = true }
     suspend fun setLastScan(at: Long) = context.store.edit { it[K.lastScan] = at }
+    suspend fun setOnlineCheck(on: Boolean) = context.store.edit { it[K.online] = on }
+    suspend fun setLastOnline(at: Long) = context.store.edit { it[K.lastOnline] = at }
     suspend fun toggleIgnored(pkg: String) = context.store.edit {
         val cur = it[K.ignored] ?: emptySet()
         it[K.ignored] = if (pkg in cur) cur - pkg else cur + pkg

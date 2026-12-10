@@ -1,0 +1,6 @@
+1.3.0
+• Alle installierten Apps, auch ohne Symbol
+• Optionale Online-Prüfung: Galaxy-Store-Updates und Apps, die nicht mehr im Store sind, mit Filtern und Benachrichtigung
+• N Apps aktualisieren: der Helfer aktualisiert nur Apps mit Update
+• Apps nacheinander öffnen, damit jede selbst nach Updates sucht
+• Apps wecken, die Samsung in tiefes Standby versetzt hat, damit die Stores sie aktualisieren können

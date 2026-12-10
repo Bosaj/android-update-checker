@@ -20,10 +20,10 @@ Only the latest minor release gets security fixes. Versions follow [Semantic Ver
 
 ## How the app is built to be safe
 
-- **No `INTERNET` permission.** The app cannot send data anywhere. See the [privacy policy](docs/PRIVACY.md).
-- **Few permissions.** Only notifications (optional), plus what WorkManager needs to run on Wi-Fi. The foreground-service permission and service that WorkManager would merge in are removed.
-- **A narrowly scoped accessibility helper (optional).** It is declared for Play Store and Galaxy Store only (`android:packageNames`), ignores every event unless the user started a run, follows a fixed rule (press the store's own Update or "Update all" button), and is off until the user turns it on after an in-app disclosure.
-- **Narrow package visibility.** Only the launcher-app query is declared; no `QUERY_ALL_PACKAGES`.
+- **Offline by default.** `INTERNET` is used only by the optional online check, which is off until the user turns it on after an in-app explanation. It sends package names and versions (and, to Galaxy Store, the phone model, Android version and network code) over HTTPS to Galaxy Store and Google Play only. See the [privacy policy](docs/PRIVACY.md).
+- **Few permissions.** Notifications (optional), internet (optional online check), the app list, plus what WorkManager needs to run on Wi-Fi. The foreground-service permission and service that WorkManager would merge in are removed.
+- **A narrowly scoped accessibility helper (optional).** It is declared for Play Store, Galaxy Store and Settings only (`android:packageNames`), ignores every event unless the user started a run, follows fixed rules (press the store's own Update or "Update all" button; on an asleep app's App info page, press Settings' own Enable label only while Android reports that app asleep, then leave), and is off until the user turns it on after an in-app disclosure.
+- **Package visibility.** `QUERY_ALL_PACKAGES` lists every installed app, because that list is the app's purpose; it stays on the phone. The helper's "Open apps one by one" only starts apps' own launcher activities and reads nothing on their screens.
 - **Nothing exported that needs no permission.** The only exported components are the launcher activity and AndroidX components that Android protects with system permissions (`BIND_JOB_SERVICE`, `DUMP`).
 - **Encrypted backups only.** Cloud backup contains settings only, and only when the backup is end-to-end encrypted.
 - **Release builds:** R8 minification and resource shrinking, debug logs stripped, APK signature schemes v2 and v3 (so the key can be rotated).

@@ -14,8 +14,8 @@ Thanks for helping. Update Radar is a small, offline Android app; the rules belo
 JDK 17 and Android SDK 36 are needed; Gradle downloads the SDK platform. On Windows, see the wiki page *Developer Setup* for the Gradle loopback fix.
 
 ## Rules
-- **No `INTERNET` permission.** Anything online must be opt-in, explained in the UI and in `docs/PRIVACY.md`.
-- **No `QUERY_ALL_PACKAGES`.** The launcher `<queries>` filter is enough.
+- **Offline by default.** Anything online must be opt-in, explained in the UI and in `docs/PRIVACY.md`, and send only what it needs (today: the online check in `data/OnlineCheck.kt`).
+- **The app list never leaves the phone.** `QUERY_ALL_PACKAGES` is there to list every installed app, not to send it anywhere.
 - Be honest in the UI: the app finds and routes; the store does the update.
 - Logic goes in `data/Radar.kt` (pure Kotlin) with unit tests; Android calls stay in the scanner, `UsageAccess` and `StoreLinks`.
 - Never commit secrets: keystores and `keystore.properties` are git-ignored.

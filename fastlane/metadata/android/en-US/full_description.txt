@@ -1,10 +1,10 @@
 Some apps quietly stop updating: auto-update is off, apps are split between Play Store and Galaxy Store, or the update notice never comes. Update Radar shows you which ones, and takes you straight to the place where you update them.
 
 ★ A radar of your apps
-Every app with an icon, the store that installed it (Play Store, Galaxy Store, AppGallery, Amazon, F-Droid, other stores or installed by hand) and the days since its last update. Apps drift to the outer ring as they age.
+Every installed app, also those without an icon, the store that installed it (Play Store, Galaxy Store, AppGallery, Amazon, F-Droid, other stores or installed by hand) and the days since its last update. Apps drift to the outer ring as they age.
 
 ★ One-tap updates (optional)
-Turn on the helper once, and "Update everything" presses Play Store's own "Update all" and then every Galaxy Store app's Update button for you, with a progress pill and a Stop button. It works only inside those two stores and only during a run you start.
+Turn on the helper once, and "Update everything" presses Play Store's own "Update all" and then every Galaxy Store app's Update button for you, with a progress pill and a Stop button. It works only inside those two stores (and on the App info page of an app Samsung put into deep sleep, to wake it, since stores skip such apps), and only during a run you start.
 
 ★ Update all in one tap
 One button opens Play Store's Updates page, where its own "Update all" button updates everything at once. Opening it also makes Play Store check for new versions. No more 200 store pages one by one.
@@ -19,7 +19,7 @@ A background check every 1, 3 or 7 days, only on Wi-Fi and optionally only while
 Walk through the stale apps one by one: open the store page, tap Update, come back, next. The radar scans again when you return.
 
 ★ Private by design
-No internet permission, no account, no ads, no analytics. The list of your apps never leaves your phone.
+No account, no ads, no analytics. The list of your apps never leaves your phone. The optional online check asks Galaxy Store and Google Play about updates and removed apps, only if you turn it on.
 
 ★ 8 languages
 English, Français, العربية (right-to-left), Español, Deutsch, Italiano, Português (Brasil), Türkçe. Change the language in the app, at any time.

@@ -18,6 +18,15 @@ class RadarTest {
     private fun app(pkg: String, daysAgo: Int, store: Store = Store.PLAY, code: Long = 1, label: String = pkg) =
         InstalledApp(pkg, label, "1.$code", code, now - daysAgo * Radar.DAY, now - 400 * Radar.DAY, store, store.packageName, false)
 
+    @Test fun asleepAppsAreCountedAndFiltered() {
+        // Samsung's deep sleep: the app is still installed, but turned off until it is used again.
+        val apps = listOf(app("awake", 5), app("sleepy", 200).copy(asleep = true), app("ignored", 300).copy(asleep = true))
+        val s = Radar.summary(apps, now, 30, 90, setOf("ignored"))
+        assertEquals(1, s.asleep)
+        val asleep = Radar.apply(apps, Radar.Filter(special = Radar.Special.ASLEEP), Radar.Sort.NAME, now, 30, 90, setOf("ignored"))
+        assertEquals(listOf("sleepy"), asleep.map { it.packageName })
+    }
+
     @Test fun freshnessUsesBothThresholds() {
         assertEquals(Freshness.FRESH, Radar.freshness(app("a", 0), now, 14, 45))
         assertEquals(Freshness.FRESH, Radar.freshness(app("a", 13), now, 14, 45))

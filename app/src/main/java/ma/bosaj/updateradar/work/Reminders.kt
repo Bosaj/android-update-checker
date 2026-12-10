@@ -29,6 +29,7 @@ object Reminders {
     const val CHANNEL = "reminders"
     private const val WORK = "update-radar-reminder"
     private const val NOTIFICATION_ID = 42
+    private const val UPDATES_ID = 43
 
     fun createChannel(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -48,7 +49,8 @@ object Reminders {
 
     fun schedule(context: Context, s: RadarSettings) {
         val wm = WorkManager.getInstance(context)
-        if (!s.remindersOn) {
+        // The same periodic job runs the reminders and the opt-in online check.
+        if (!s.remindersOn && !s.onlineCheck) {
             wm.cancelUniqueWork(WORK)
             return
         }
@@ -62,6 +64,28 @@ object Reminders {
     fun canNotify(context: Context): Boolean =
         Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    /** "N apps have a newer version in their store", from the online check. */
+    fun notifyUpdates(context: Context, updates: Int) {
+        if (!canNotify(context) || updates == 0) return
+        val open = PendingIntent.getActivity(
+            context, 1,
+            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val n = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.resources.getQuantityString(R.plurals.notif_updates_title, updates, updates))
+            .setContentText(context.getString(R.string.notif_updates_text))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify(UPDATES_ID, n)
+        } catch (_: SecurityException) {
+        }
+    }
 
     fun notify(context: Context, stale: Int, updated: Int, staleDays: Int) {
         if (!canNotify(context) || (stale == 0 && updated == 0)) return
@@ -88,15 +112,24 @@ object Reminders {
     }
 }
 
-/** Periodic scan on Wi-Fi: records updates since the last scan and reminds about stale apps. */
+/**
+ * Periodic job on Wi-Fi: records updates since the last scan, runs the opt-in online check, and
+ * notifies about apps with a newer version in their store and about stale apps.
+ */
 class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val repo = RadarRepository(applicationContext)
-        val result = repo.scan()
+        var result = repo.scan()
         val s = repo.settings.current()
+        if (s.onlineCheck) {
+            runCatching { repo.checkOnline(result.apps) }
+            // Scan again so the apps carry the stores' answers (no new changes can appear in between).
+            result = result.copy(apps = repo.scan().apps)
+        }
         val now = System.currentTimeMillis()
         val summary = Radar.summary(result.apps, now, s.agingAfterDays, s.staleAfterDays, s.ignored)
-        Reminders.notify(applicationContext, summary.stale, result.newChanges.size, s.staleAfterDays)
+        if (s.onlineCheck) Reminders.notifyUpdates(applicationContext, summary.updates)
+        if (s.remindersOn) Reminders.notify(applicationContext, summary.stale, result.newChanges.size, s.staleAfterDays)
         return Result.success()
     }
 }

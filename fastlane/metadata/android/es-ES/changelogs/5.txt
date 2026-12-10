@@ -1,0 +1,6 @@
+1.3.0
+• Todas las apps instaladas, también sin icono
+• Comprobación en línea opcional: actualizaciones de Galaxy Store y apps retiradas, con filtros y notificación
+• Actualizar N apps: el asistente actualiza solo las que tienen actualización
+• Abrir apps una por una para que cada una busque su actualización
+• Despertar las apps que Samsung puso en suspensión profunda, para que las tiendas puedan actualizarlas

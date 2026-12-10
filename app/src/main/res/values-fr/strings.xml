@@ -130,7 +130,7 @@
     <string name="stores">Stores</string>
     <string name="stores_desc">Ouvrir un store pour utiliser sa propre page Mises à jour.</string>
     <string name="privacy">Confidentialité</string>
-    <string name="privacy_desc">Update Radar n’a pas la permission Internet. La liste de vos applis ne quitte jamais le téléphone.</string>
+    <string name="privacy_desc">La liste de vos applis reste sur le téléphone. Seulement si vous activez la vérification en ligne, les noms de paquet et numéros de version sont envoyés au Galaxy Store et à Google Play pour demander les versions plus récentes.</string>
     <string name="version_line">Version %1$s · open source sur GitHub (Bosaj/android-update-checker)</string>
     <string name="language">Langue</string>
     <string name="language_system">Langue du téléphone</string>
@@ -150,7 +150,7 @@
     <string name="onboard_3_t">Un geste vers le bon store</string>
     <string name="onboard_3_d">Android n’autorise pas une appli à en mettre à jour d’autres : Update Radar ouvre la page exacte du store. Vous touchez Mettre à jour.</string>
     <string name="onboard_4_t">Privé par conception</string>
-    <string name="onboard_4_d">Pas de permission Internet, pas de compte, pas de pistage.</string>
+    <string name="onboard_4_d">Pas de compte, pas de pistage. Rien n’est envoyé sauf si vous activez la vérification en ligne.</string>
     <string name="onboard_start">Lancer l’analyse</string>
     <plurals name="check_all">
         <item quantity="one">Vérifier %1$d appli dans son store</item>
@@ -182,16 +182,16 @@
     <string name="not_now">Plus tard</string>
     <string name="sort_used">Utilisées récemment d’abord</string>
     <string name="helper_service_label">Update Radar — mises à jour en un geste</string>
-    <string name="helper_service_desc">Touche pour vous les boutons Mettre à jour et « Tout mettre à jour » du Play Store et du Galaxy Store, quand vous lancez « Tout mettre à jour » ou « Tout vérifier » dans Update Radar. Il n’agit que dans ces deux stores et seulement pendant un passage que vous lancez. Il ne lit que les boutons des stores et n’envoie rien : Update Radar n’a pas l’autorisation Internet.</string>
+    <string name="helper_service_desc">Touche pour vous les boutons Mettre à jour et « Tout mettre à jour » du Play Store et du Galaxy Store, quand vous lancez « Tout mettre à jour » ou « Tout vérifier » dans Update Radar. Il n’agit que dans ces deux stores et seulement pendant un passage que vous lancez. Il ne lit que les boutons des stores et n’envoie rien de ce qu’il lit. Il ouvre aussi vos applis une par une quand vous lancez « Ouvrir les applis une par une », sans lire leur écran. Si le système a mis une appli en veille, il ouvre d’abord sa page Infos sur l’application dans Paramètres et appuie sur Activer.</string>
     <string name="helper_overlay">Update Radar · %1$d / %2$d</string>
     <string name="update_everything">Tout mettre à jour</string>
-    <string name="update_everything_hint">Touche « Tout mettre à jour » dans le Play Store, puis Mettre à jour sur chaque appli Galaxy Store qui en a besoin. Suivez la pastille en bas et touchez Arrêter à tout moment.</string>
+    <string name="update_everything_hint">Touche « Tout mettre à jour » dans le Play Store, puis Mettre à jour sur chaque appli Galaxy Store qui en a besoin. Suivez la pastille en bas et touchez Arrêter à tout moment. Les applis en veille sont d’abord réveillées.</string>
     <string name="helper_turn_on">Activer les mises à jour en un geste</string>
     <string name="helper_title">Mises à jour en un geste</string>
     <string name="helper_desc_off">Laissez Update Radar toucher les boutons Mettre à jour des stores pour vous : 250 applis en un geste au lieu de 250.</string>
     <string name="helper_on">Les mises à jour en un geste sont activées. Désactivez-les à tout moment dans les réglages d’accessibilité d’Android.</string>
     <string name="helper_disclosure_title">Activer les mises à jour en un geste ?</string>
-    <string name="helper_disclosure">Update Radar utilisera le service d’accessibilité d’Android pour toucher à votre place les boutons Mettre à jour et « Tout mettre à jour » du Play Store et du Galaxy Store.\n\n• Il n’agit que dans ces deux stores, et seulement pendant un passage que vous lancez.\n• Il ne lit que les boutons des stores, rien d’autre à l’écran.\n• Rien n’est envoyé : l’appli n’a pas l’autorisation Internet.\n\nSur l’écran suivant, choisissez Update Radar et activez-le. Si Android indique un paramètre restreint, ouvrez Infos sur l’appli › ⋮ › Autoriser les paramètres restreints, puis réessayez.
+    <string name="helper_disclosure">Update Radar utilisera le service d’accessibilité d’Android pour toucher à votre place les boutons Mettre à jour et « Tout mettre à jour » du Play Store et du Galaxy Store.\n\n• Il n’agit que dans ces deux stores, et seulement pendant un passage que vous lancez.\n• Il ne lit que les boutons des stores, rien d’autre à l’écran.\n• Rien de ce qu’il lit n’est gardé ni envoyé.\n• Sur demande, il ouvre aussi vos applis une par une, sans lire leur écran.\n• Si le système a mis une appli en veille, il ouvre sa page Infos sur l’application et appuie sur Activer pour la réveiller.\n\nSur l’écran suivant, choisissez Update Radar et activez-le. Si Android indique un paramètre restreint, ouvrez Infos sur l’appli › ⋮ › Autoriser les paramètres restreints, puis réessayez.
 
 Samsung : Applications installées › Update Radar.</string>
     <string name="helper_open_settings">Ouvrir les réglages d’accessibilité</string>
@@ -200,4 +200,67 @@ Samsung : Applications installées › Update Radar.</string>
     <string name="helper_done">Mises à jour lancées : %1$d · Déjà à jour : %2$d · Non vérifiées : %3$d</string>
     <string name="helper_done_play">Play Store : « Tout mettre à jour » touché.</string>
     <string name="verified_label">Dernière version · vérifiée %1$s</string>
+
+    <!-- 1.3: online check, not in store, open apps one by one -->
+    <string name="online_title">Trouver les mises à jour tout seul</string>
+    <string name="online_desc">Activez la vérification en ligne : Update Radar demande au Galaxy Store et à Google Play quelles applis ont une version plus récente ou ont été retirées. Plus besoin d’ouvrir chaque appli pour le savoir.</string>
+    <string name="online_turn_on">Activer</string>
+    <string name="online_disclosure_title">Vérifier les mises à jour en ligne ?</string>
+    <string name="online_disclosure">Update Radar enverra les noms de paquet et les numéros de version de vos applis au Galaxy Store et à Google Play. Pour le Galaxy Store, il envoie aussi le modèle du téléphone, la version d’Android et le code du réseau mobile, comme le fait le Galaxy Store lui-même.\n\nIl vérifie quand vous ouvrez Update Radar et avec les rappels, en Wi-Fi. Rien d’autre n’est envoyé. Vous pouvez la désactiver à tout moment dans les Paramètres.</string>
+    <string name="online_checking">Vérification en ligne… %1$d sur %2$d</string>
+    <string name="online_last">Vérifié en ligne à %1$s</string>
+    <string name="online_check_now">Vérifier maintenant</string>
+    <string name="online_setting">Vérifier les mises à jour en ligne</string>
+    <string name="online_setting_desc">Demande au Galaxy Store et à Google Play quelles applis ont une version plus récente ou ont été retirées.</string>
+    <string name="filter_updates">Mise à jour dispo</string>
+    <string name="filter_not_in_store">Plus dans le store</string>
+    <string name="not_in_store_label">N’est plus dans son store</string>
+    <string name="store_version">Version dans le store</string>
+    <string name="not_in_store_hint">Son store n’a plus cette appli (retirée, ou non proposée dans votre pays) : elle ne recevra plus de mises à jour de là. Gardez-la, cherchez-la ailleurs ou désinstallez-la.</string>
+    <string name="not_on_play_label">Absente du Play Store</string>
+    <string name="not_on_play_hint">Le Play Store n’a pas cette appli : aucun store ne la mettra à jour. Prenez les nouvelles versions là où vous l’avez téléchargée, ou désinstallez-la si vous ne faites plus confiance à cette source.</string>
+    <string name="on_play_hint">Le Play Store propose cette appli. Installez-la depuis le Play Store pour recevoir ses mises à jour.</string>
+    <string name="open_one_by_one_hint">Chaque appli s’ouvre 6 secondes, le temps de chercher sa propre mise à jour et d’afficher son message. Les applis sans icône sont ignorées.</string>
+    <string name="helper_overlay_open">Ouverture des applis · %1$d / %2$d</string>
+    <string name="helper_done_open">Applis ouvertes : %1$d · Impossible à ouvrir : %2$d</string>
+    <string name="helper_done_missing">Plus dans leur store : %1$d</string>
+    <string name="notif_updates_text">Touchez pour les mettre à jour.</string>
+    <string name="filter_asleep">En veille</string>
+    <string name="asleep_label">En veille · désactivée par le système</string>
+    <string name="asleep_hint">Le système a mis cette appli en veille car vous l’ouvrez rarement (veille profonde de Samsung). Une appli en veille ne reçoit aucune mise à jour du store. Ouvrez Infos sur l’application et touchez Activer pour la réveiller, ou utilisez « Réveiller » sur l’écran d’accueil.</string>
+    <string name="asleep_desc">Le système a désactivé ces applis car vous les ouvrez rarement (veille profonde de Samsung). Les applis en veille ne reçoivent aucune mise à jour du store et les autres applis ne peuvent pas les ouvrir. L’assistant les réveille une à une : il ouvre leur page Infos sur l’application et appuie sur Activer. Chaque passage de l’assistant réveille aussi les applis qu’il atteint.</string>
+    <string name="asleep_keep">Pour les garder actives, ouvrez Paramètres &gt; Batterie et maintenance appareil &gt; Batterie &gt; Limites d’utilisation en arrière-plan, et désactivez « Mettre en veille les applications inutilisées ».</string>
+    <string name="helper_overlay_wake">Réveil des applis · %1$d / %2$d</string>
+    <string name="helper_done_wake">Réveillées : %1$d · Non réveillées : %2$d</string>
+    <string name="helper_done_woken">Réveillées au passage : %1$d</string>
+    <plurals name="updates_found">
+        <item quantity="one">%1$d appli a une version plus récente</item>
+        <item quantity="many">%1$d applis ont une version plus récente</item>
+        <item quantity="other">%1$d applis ont une version plus récente</item>
+    </plurals>
+    <plurals name="update_found_button">
+        <item quantity="one">Mettre à jour %1$d appli</item>
+        <item quantity="many">Mettre à jour %1$d applis</item>
+        <item quantity="other">Mettre à jour %1$d applis</item>
+    </plurals>
+    <plurals name="open_one_by_one">
+        <item quantity="one">Ouvrir %1$d appli</item>
+        <item quantity="many">Ouvrir les %1$d applis ci-dessous une par une</item>
+        <item quantity="other">Ouvrir les %1$d applis ci-dessous une par une</item>
+    </plurals>
+    <plurals name="notif_updates_title">
+        <item quantity="one">%1$d appli a une mise à jour dans son store</item>
+        <item quantity="many">%1$d applis ont une mise à jour dans leur store</item>
+        <item quantity="other">%1$d applis ont une mise à jour dans leur store</item>
+    </plurals>
+    <plurals name="asleep_title">
+        <item quantity="one">%1$d appli en veille</item>
+        <item quantity="many">%1$d applis en veille</item>
+        <item quantity="other">%1$d applis en veille</item>
+    </plurals>
+    <plurals name="wake_button">
+        <item quantity="one">Réveiller %1$d appli</item>
+        <item quantity="many">Réveiller %1$d applis</item>
+        <item quantity="other">Réveiller %1$d applis</item>
+    </plurals>
 </resources>

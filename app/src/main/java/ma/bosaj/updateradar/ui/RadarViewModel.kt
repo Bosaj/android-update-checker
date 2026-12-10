@@ -1,6 +1,7 @@
 package ma.bosaj.updateradar.ui
 
 import android.app.Application
+import android.net.ConnectivityManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +19,7 @@ import ma.bosaj.updateradar.data.RadarRepository
 import ma.bosaj.updateradar.data.RadarSettings
 import ma.bosaj.updateradar.data.Store
 import ma.bosaj.updateradar.data.UsageAccess
+import ma.bosaj.updateradar.helper.HelperAction
 import ma.bosaj.updateradar.helper.HelperTask
 import ma.bosaj.updateradar.helper.StoreHelperService
 import ma.bosaj.updateradar.util.StoreLinks
@@ -49,11 +51,19 @@ data class UiState(
     val usageAccess: Boolean = false,
     /** The one-tap-updates helper is turned on in Android's accessibility settings. */
     val helperEnabled: Boolean = false,
+    /** The online check is asking the stores; [onlineDone] of [onlineTotal] answered so far. */
+    val onlineChecking: Boolean = false,
+    val onlineDone: Int = 0,
+    val onlineTotal: Int = 0,
 )
+
+/** With the online check on, the stores are asked again when the app opens after this long. */
+private const val ONLINE_EVERY_MS = 6 * 60 * 60 * 1000L
 
 class RadarViewModel(app: Application) : AndroidViewModel(app) {
     val repo = RadarRepository(app)
-    private val _ui = MutableStateFlow(UiState())
+    // Read the helper state at once, so "Turn on one-tap updates" does not flash while the first scan runs.
+    private val _ui = MutableStateFlow(UiState(helperEnabled = StoreHelperService.isEnabled(app)))
     val ui: StateFlow<UiState> = _ui.asStateFlow()
     val settings: StateFlow<RadarSettings> = repo.settings.flow.stateIn(viewModelScope, SharingStarted.Eagerly, RadarSettings())
 
@@ -76,12 +86,44 @@ class RadarViewModel(app: Application) : AndroidViewModel(app) {
                 selected = it.selected?.let { s -> r.apps.firstOrNull { a -> a.packageName == s.packageName } },
             )
         }
+        val s = repo.settings.current()
+        Reminders.schedule(getApplication(), s)
+        // Online check on: ask the stores again when the last answers are older than a few hours, on Wi-Fi
+        // (or any unmetered network). "Check now" asks on any network.
+        if (s.onlineCheck && System.currentTimeMillis() - s.lastOnlineAt > ONLINE_EVERY_MS && unmetered()) checkOnline()
+    }
+
+    private fun unmetered(): Boolean = runCatching {
+        val cm = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+        cm.activeNetwork != null && !cm.isActiveNetworkMetered
+    }.getOrDefault(false)
+
+    /** Asks Galaxy Store and Google Play about every app, then scans again to show their answers. */
+    fun checkOnline() {
+        if (_ui.value.onlineChecking) return
+        viewModelScope.launch {
+            _ui.update { it.copy(onlineChecking = true, onlineDone = 0, onlineTotal = 0) }
+            runCatching {
+                repo.checkOnline(_ui.value.apps) { done, total -> _ui.update { it.copy(onlineDone = done, onlineTotal = total) } }
+            }.onFailure {
+                // Counts as a check, so the refresh below does not start another one at once.
+                repo.settings.setLastOnline(System.currentTimeMillis())
+            }
+            _ui.update { it.copy(onlineChecking = false) }
+            refresh()
+        }
+    }
+
+    fun setOnlineCheck(on: Boolean) = viewModelScope.launch {
+        repo.settings.setOnlineCheck(on)
         Reminders.schedule(getApplication(), repo.settings.current())
+        if (on) checkOnline()
     }
 
     fun query(q: String) = _ui.update { it.copy(filter = it.filter.copy(query = q)) }
     fun store(s: Store?) = _ui.update { it.copy(filter = it.filter.copy(store = s)) }
     fun onlyStale(on: Boolean) = _ui.update { it.copy(filter = it.filter.copy(onlyStale = on)) }
+    fun special(sp: Radar.Special?) = _ui.update { it.copy(filter = it.filter.copy(special = sp)) }
     fun sort(s: Radar.Sort) = _ui.update { it.copy(sort = s) }
     fun tab(t: Tab) = _ui.update { it.copy(tab = t) }
     fun select(a: InstalledApp?) = _ui.update { it.copy(selected = a) }
@@ -116,9 +158,17 @@ class RadarViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun task(a: InstalledApp) = HelperTask(a.packageName, a.label, StoreLinks.targetStore(a.store, _ui.value.galaxyInstalled, a.packageName))
 
+    /** Apps the system put to sleep (not ignored): woken first, so the stores can update them. */
+    private fun asleepTasks(): List<HelperTask> {
+        val ignored = settings.value.ignored
+        return _ui.value.apps.filter { it.asleep && it.packageName !in ignored }
+            .map { HelperTask(it.packageName, it.label, it.store, HelperAction.WAKE) }
+    }
+
     /**
-     * One tap: Play Store's own "Update all", then every Galaxy Store app that is not fresh, where the
-     * helper presses Update if the store offers one. Returns false when the helper is off.
+     * One tap: wake the apps the system put to sleep (stores skip them), then Play Store's own "Update all",
+     * then every Galaxy Store app that is not fresh, where the helper presses Update if the store offers one.
+     * Returns false when the helper is off.
      */
     fun updateEverything(): Boolean {
         val helper = StoreHelperService.instance ?: return false
@@ -128,13 +178,36 @@ class RadarViewModel(app: Application) : AndroidViewModel(app) {
             .filter { Radar.freshness(it, now, s.agingAfterDays, s.staleAfterDays) != Freshness.FRESH }
             .map(::task)
             .filter { it.store == Store.GALAXY }
-        return helper.start(listOf(HelperTask(null, "Play Store", Store.PLAY)) + galaxy)
+        return helper.start(asleepTasks() + HelperTask(null, "Play Store", Store.PLAY) + galaxy)
+    }
+
+    /** "Wake N apps": opens each asleep app's App info page and presses Enable. */
+    fun wakeAsleep(): Boolean {
+        val helper = StoreHelperService.instance ?: return false
+        return helper.start(asleepTasks())
     }
 
     /** Hands-free "Check them all": every stale app's store page; the helper presses Update where it appears. */
     fun checkAllWithHelper(): Boolean {
         val helper = StoreHelperService.instance ?: return false
         return helper.start(staleApps().map(::task))
+    }
+
+    /** Apps whose store has a newer version (online check), opened one store page after another. */
+    fun updateFound(): Boolean {
+        val helper = StoreHelperService.instance ?: return false
+        val s = settings.value
+        val found = Radar.apply(_ui.value.apps, Radar.Filter(special = Radar.Special.UPDATES), Radar.Sort.STALEST, System.currentTimeMillis(), s.agingAfterDays, s.staleAfterDays, s.ignored)
+        return helper.start(found.map(::task))
+    }
+
+    /**
+     * "Open apps one by one": opens each of [apps] that has an icon for a few seconds, so its own update
+     * check runs (and its "update available" prompt shows), as you would do by hand. Needs the helper.
+     */
+    fun openAppsOneByOne(apps: List<InstalledApp>): Boolean {
+        val helper = StoreHelperService.instance ?: return false
+        return helper.start(apps.filter { it.launchable }.map { HelperTask(it.packageName, it.label, it.store, HelperAction.LAUNCH) })
     }
 
     fun stopHelper() = StoreHelperService.instance?.stop()

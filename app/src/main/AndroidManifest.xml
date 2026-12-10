@@ -2,8 +2,22 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Reminders. There is deliberately no INTERNET permission: everything stays on the phone. -->
+    <!-- Reminders. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      Only for the opt-in online check (off until turned on in Settings): asks Galaxy Store and Google Play
+      which apps have a newer version or are gone. Nothing is sent while it is off.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Every installed app, not only those with a launcher icon: fonts, voices, keyboards, Good Lock modules
+      and updated system apps are updated by the stores too. Listing installed apps is the app's purpose.
+    -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
 
     <!--
       Optional "last used" dates. This is special access the user grants in Android settings after an
@@ -19,10 +33,7 @@
     -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
-    <!--
-      Package visibility (Android 11+): we only ask to see apps that have a launcher icon,
-      plus the stores we link to. No QUERY_ALL_PACKAGES.
-    -->
+    <!-- Store links and launcher icons (QUERY_ALL_PACKAGES above already shows every package). -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
