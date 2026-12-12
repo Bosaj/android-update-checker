@@ -42,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
         run: python .github/scripts/render_app_page.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
