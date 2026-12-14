@@ -3,6 +3,8 @@
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Build moved to AGP 9.4.1 with built-in Kotlin, Gradle 9.8.2 and Kotlin 2.4.21, and compiles against API 37 (targetSdk stays 36 for Play). This unblocks the AndroidX updates that need it: Core 1.19.1, Compose BOM 2026.09.00, WorkManager 2.12.0 and AppCompat 1.8.0. Dependabot now proposes these updates again (#34).
 
 ## [1.3.0] - 2026-12-09
 ### Added
