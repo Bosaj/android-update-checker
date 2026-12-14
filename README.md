@@ -110,7 +110,7 @@ helper/StoreHelperService.kt  opt-in accessibility helper: runs, progress pill, 
 ui/…                  Jetpack Compose (Material 3): radar, list, detail sheet, review + autopilot, settings, onboarding
 ```
 
-Kotlin 2.2, AGP 8.13, Gradle 8.14, Jetpack Compose (BOM 2025.12), AppCompat per-app languages, WorkManager 2.10, DataStore 1.1; minSdk 26, targetSdk 36. CI runs unit tests, lint, debug and release builds; CodeQL scans every push; Dependabot proposes updates weekly. More in the [wiki](https://github.com/Bosaj/android-update-checker/wiki).
+Kotlin 2.4, AGP 9.4 (built-in Kotlin), Gradle 9.8, Jetpack Compose (BOM 2026.09), AppCompat per-app languages, WorkManager 2.12, DataStore 1.1; minSdk 26, targetSdk 36, compileSdk 37. CI runs unit tests, lint, debug and release builds; CodeQL scans every push; Dependabot proposes updates weekly. More in the [wiki](https://github.com/Bosaj/android-update-checker/wiki).
 
 ## Versioning
 

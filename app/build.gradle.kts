@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -16,7 +15,7 @@ fun secret(key: String, env: String): String? = signing.getProperty(key) ?: Syst
 
 android {
     namespace = "ma.bosaj.updateradar"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "ma.bosaj.updateradar"
