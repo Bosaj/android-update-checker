@@ -15,7 +15,11 @@ fun secret(key: String, env: String): String? = signing.getProperty(key) ?: Syst
 
 android {
     namespace = "ma.bosaj.updateradar"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "ma.bosaj.updateradar"
