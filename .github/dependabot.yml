@@ -8,6 +8,11 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "build(deps)"
+    ignore:
+      # Held below 2.4.30 until GitHub CodeQL CLI supports Kotlin 2.5.x
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions:
+          - ">= 2.4.30"
     groups:
       androidx:
         patterns: ["androidx.*"]
